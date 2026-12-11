@@ -7,7 +7,7 @@ export const uiMultiHostId = 'main'
 export const httpInterfaceId = 'http'
 
 export const mount = sdk.Mounts.of().mountVolume({
-  volumeId: 'main',
+  volume: sdk.volumes.main,
   subpath: null,
   mountpoint: '/app/data',
   readonly: false,

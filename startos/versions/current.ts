@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '2.19.3:0',
+  version: '2.19.3:1',
   releaseNotes: {
     en_US:
-      'Updated Pocket ID to 2.19.3. Approving a device authorization now requires a proper request body, and vulnerable dependencies are updated. Full release notes: https://github.com/pocket-id/pocket-id/releases/tag/v2.19.3',
+      'Pocket ID stops without waiting for a running health check to finish.',
     es_ES:
-      'Pocket ID actualizado a 2.19.3. Aprobar una autorización de dispositivo ahora requiere un cuerpo de solicitud válido, y se actualizan dependencias vulnerables. Notas completas: https://github.com/pocket-id/pocket-id/releases/tag/v2.19.3',
+      'Pocket ID se detiene sin esperar a que termine una comprobación de estado en curso.',
     de_DE:
-      'Pocket ID auf 2.19.3 aktualisiert. Das Bestätigen einer Geräteautorisierung erfordert jetzt einen gültigen Anfragetext, und verwundbare Abhängigkeiten wurden aktualisiert. Vollständige Versionshinweise: https://github.com/pocket-id/pocket-id/releases/tag/v2.19.3',
+      'Pocket ID wird beendet, ohne auf den Abschluss einer laufenden Statusprüfung zu warten.',
     pl_PL:
-      'Zaktualizowano Pocket ID do 2.19.3. Zatwierdzenie autoryzacji urządzenia wymaga teraz poprawnej treści żądania, a zależności zawierające luki bezpieczeństwa zostały zaktualizowane. Pełne informacje o wydaniu: https://github.com/pocket-id/pocket-id/releases/tag/v2.19.3',
+      'Pocket ID zatrzymuje się bez czekania na zakończenie trwającego sprawdzania stanu.',
     fr_FR:
-      "Pocket ID mis à jour vers la version 2.19.3. L'approbation d'une autorisation d'appareil exige désormais un corps de requête valide, et des dépendances vulnérables sont mises à jour. Notes de version complètes : https://github.com/pocket-id/pocket-id/releases/tag/v2.19.3",
+      'Pocket ID s’arrête sans attendre la fin d’une vérification d’état en cours.',
   },
   migrations: {
     up: async ({ effects }) => {},
