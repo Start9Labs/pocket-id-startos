@@ -36,6 +36,6 @@ If you, or anyone you've invited, loses every passkey, run the **Create Login Li
 
 For each service that should sign in through Pocket ID:
 
-1. In Pocket ID's admin UI, open **Clients** and add a client. Enter the service's callback URL, found in its own documentation or in Pocket ID's [client examples](https://pocket-id.org/docs/client-examples). It must use `https://`. Optionally restrict the client to a user group.
+1. In Pocket ID's admin UI, open **Clients** and add a client. Enter the service's callback URL, found in its own documentation or in Pocket ID's [client examples](https://pocket-id.org/docs/client-examples). Use `https://` for callbacks outside localhost. Optionally restrict the client to a user group.
 2. Copy the client ID and client secret that Pocket ID shows.
 3. In the service's own settings, enter the client ID, the client secret, and the discovery URL: your primary URL followed by `/.well-known/openid-configuration`.

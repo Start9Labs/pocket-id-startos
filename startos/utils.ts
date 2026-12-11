@@ -25,9 +25,18 @@ export function getEncryptionKey() {
   })
 }
 
-export async function chownRecursive(path: string, uid: number) {
+/** Changes ownership below the volume root without following symlinks. */
+export async function chownRecursive(
+  path: string,
+  uid: number,
+  signal: AbortSignal,
+) {
+  signal.throwIfAborted()
   await lchown(path, uid, uid)
-  for (const entry of await readdir(path, { recursive: true })) {
-    await lchown(join(path, entry), uid, uid)
+  for (const entry of await readdir(path, { withFileTypes: true })) {
+    signal.throwIfAborted()
+    const child = join(path, entry.name)
+    if (entry.isDirectory()) await chownRecursive(child, uid, signal)
+    else await lchown(child, uid, uid)
   }
 }

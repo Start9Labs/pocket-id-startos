@@ -1,3 +1,4 @@
+import { once } from 'node:events'
 import { storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 import { primaryUrl } from './primaryUrl'
@@ -35,8 +36,17 @@ export const main = sdk.setupMain(async ({ effects }) => {
     )
     .const()
 
+  const loopback = '127.0.0.1'
   const bootstrapPort = 1412
-  const setupUrl = `http://127.0.0.1:${bootstrapPort}/api/signup/setup`
+  const setupUrl = `http://${loopback}:${bootstrapPort}/api/signup/setup`
+  // A listening Pocket ID socket can still return 503 during startup.
+  const checkReady = (port: number) => (signal: AbortSignal) =>
+    sdk.healthCheck.checkWebUrl(effects, `http://${loopback}:${port}/healthz`, {
+      accept: (response) => response.ok,
+      signal,
+      successMessage: i18n('The web interface is ready'),
+      errorMessage: i18n('The web interface is not ready'),
+    })
   const env = {
     APP_URL: appUrl,
     ENCRYPTION_KEY: store.ENCRYPTION_KEY,
@@ -48,8 +58,8 @@ export const main = sdk.setupMain(async ({ effects }) => {
     .addOneshot('chown', {
       subcontainer: null,
       exec: {
-        fn: async () => {
-          await chownRecursive(sdk.volumes.main.path, pocketIdUid)
+        fn: async (_, signal) => {
+          await chownRecursive(sdk.volumes.main.path, pocketIdUid, signal)
           return null
         },
       },
@@ -58,8 +68,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
     .addOneshot('create-admin', {
       subcontainer: null,
       exec: {
-        fn: () =>
-          sdk.Daemons.of(effects)
+        fn: async (_, signal) => {
+          if (signal.aborted) return null
+          const bootstrap = sdk.Daemons.of(effects)
             .addDaemon('bootstrap', {
               subcontainer: sdk.SubContainer.of(
                 effects,
@@ -69,23 +80,16 @@ export const main = sdk.setupMain(async ({ effects }) => {
               ),
               exec: {
                 command: sdk.useEntrypoint(),
-                env: { ...env, HOST: '127.0.0.1', PORT: String(bootstrapPort) },
+                env: { ...env, HOST: loopback, PORT: String(bootstrapPort) },
               },
-              ready: {
-                display: null,
-                fn: () =>
-                  sdk.healthCheck.checkPortListening(effects, bootstrapPort, {
-                    successMessage: i18n('The web interface is ready'),
-                    errorMessage: i18n('The web interface is not ready'),
-                  }),
-              },
+              ready: { display: null, fn: checkReady(bootstrapPort) },
               requires: [],
             })
             .addOneshot('setup', {
               subcontainer: null,
               exec: {
-                fn: async () => {
-                  const available = await fetch(setupUrl)
+                fn: async (_, signal) => {
+                  const available = await fetch(setupUrl, { signal })
                   if (available.status === 404) return null
                   if (available.status !== 204)
                     throw new Error(
@@ -94,6 +98,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
                   const res = await fetch(setupUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
+                    signal,
                     body: JSON.stringify({
                       username: 'admin',
                       email: `admin@${new URL(appUrl).hostname}`,
@@ -109,7 +114,20 @@ export const main = sdk.setupMain(async ({ effects }) => {
               },
               requires: ['bootstrap'],
             })
-            .runUntilSuccess(600_000),
+          const stopListening = new AbortController()
+          try {
+            // Interrupting a legacy migration can leave the database dirty.
+            return await Promise.race([
+              bootstrap.runUntilSuccess(null),
+              once(signal, 'abort', { signal: stopListening.signal }).then(
+                () => null,
+              ),
+            ])
+          } finally {
+            stopListening.abort()
+            await bootstrap.term()
+          }
+        },
       },
       requires: ['chown'],
     })
@@ -127,11 +145,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
       ready: {
         display: i18n('Web Interface'),
         gracePeriod: 30000,
-        fn: () =>
-          sdk.healthCheck.checkPortListening(effects, uiPort, {
-            successMessage: i18n('The web interface is ready'),
-            errorMessage: i18n('The web interface is not ready'),
-          }),
+        fn: checkReady(uiPort),
       },
       requires: ['create-admin'],
     })

@@ -8,7 +8,7 @@ export const current = VersionInfo.of({
 **Before updating**
 
 - Take a backup. The first start upgrades Pocket ID's database, and the only way back to version 2 is restoring that backup.
-- The first start downloads Pocket ID's database upgrade tool from GitHub, so the server needs internet access.
+- The first start downloads Pocket ID's database upgrade tool from GitHub, so the server needs internet access. Do not stop Pocket ID while the database upgrade is in progress.
 
 **Features**
 
@@ -31,7 +31,7 @@ export const current = VersionInfo.of({
 **Antes de actualizar**
 
 - Haga una copia de seguridad. El primer inicio actualiza la base de datos de Pocket ID y la única forma de volver a la versión 2 es restaurar esa copia.
-- El primer inicio descarga de GitHub la herramienta de actualización de la base de datos, así que el servidor necesita acceso a internet.
+- El primer inicio descarga de GitHub la herramienta de actualización de la base de datos, así que el servidor necesita acceso a internet. No detenga Pocket ID mientras se actualiza la base de datos.
 
 **Novedades**
 
@@ -54,7 +54,7 @@ export const current = VersionInfo.of({
 **Vor dem Update**
 
 - Erstellen Sie ein Backup. Der erste Start aktualisiert die Datenbank von Pocket ID, und zurück zu Version 2 geht es nur durch Wiederherstellen dieses Backups.
-- Der erste Start lädt das Datenbank-Upgrade-Werkzeug von Pocket ID von GitHub herunter, daher braucht der Server Internetzugang.
+- Der erste Start lädt das Datenbank-Upgrade-Werkzeug von Pocket ID von GitHub herunter, daher braucht der Server Internetzugang. Beenden Sie Pocket ID während des Datenbank-Upgrades nicht.
 
 **Neuerungen**
 
@@ -77,7 +77,7 @@ export const current = VersionInfo.of({
 **Przed aktualizacją**
 
 - Wykonaj kopię zapasową. Pierwsze uruchomienie aktualizuje bazę danych Pocket ID, a powrót do wersji 2 jest możliwy tylko przez przywrócenie tej kopii.
-- Pierwsze uruchomienie pobiera z GitHuba narzędzie do aktualizacji bazy danych, więc serwer potrzebuje dostępu do internetu.
+- Pierwsze uruchomienie pobiera z GitHuba narzędzie do aktualizacji bazy danych, więc serwer potrzebuje dostępu do internetu. Nie zatrzymuj Pocket ID podczas aktualizacji bazy danych.
 
 **Nowości**
 
@@ -100,7 +100,7 @@ export const current = VersionInfo.of({
 **Avant la mise à jour**
 
 - Faites une sauvegarde. Le premier démarrage met à niveau la base de données de Pocket ID, et le seul retour possible à la version 2 est la restauration de cette sauvegarde.
-- Le premier démarrage télécharge depuis GitHub l’outil de mise à niveau de la base de données : le serveur doit avoir accès à internet.
+- Le premier démarrage télécharge depuis GitHub l’outil de mise à niveau de la base de données : le serveur doit avoir accès à internet. N’arrêtez pas Pocket ID pendant la mise à niveau de la base de données.
 
 **Nouveautés**
 

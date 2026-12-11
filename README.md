@@ -38,7 +38,7 @@ The package runs the upstream image unmodified, with temporary subcontainers for
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Image         | `ghcr.io/pocket-id/pocket-id` (upstream, unmodified)                                                                                                                                         |
 | Architectures | x86_64, aarch64                                                                                                                                                                              |
-| Entrypoint    | Upstream `/app/pocket-id`, running as user `65532`; a startup oneshot gives that user ownership of `/app/data`
+| Entrypoint    | Upstream `/app/pocket-id`, running as user `65532`; a startup oneshot gives that user ownership of `/app/data` |
 | Subcontainers | `pocket-id-sub` — the Pocket ID server; `pocket-id-bootstrap` — temporary, loopback-only initial-admin setup; `create-login-link` — temporary, runs the upstream `one-time-access-token` CLI |
 
 ---
@@ -133,14 +133,14 @@ A restore onto a server that lacks the backed-up primary domain raises **Set Pri
 
 ## Health Checks
 
-Two checks: whether the server is up, and what kind of domain its primary URL is.
+Two checks: whether Pocket ID is ready to serve requests, and what kind of domain its primary URL is.
 
-| Check         | Probes                                          | Grace period |
-| ------------- | ----------------------------------------------- | ------------ |
-| Web Interface | Port 1411 listening                             | 30s          |
-| Primary URL   | Whether `APP_URL` is a public or private domain | None         |
+| Check         | Probes                                                | Grace period |
+| ------------- | ----------------------------------------------------- | ------------ |
+| Web Interface | Successful HTTP response from `/healthz` on port 1411 | 30s          |
+| Primary URL   | Whether `APP_URL` is a public or private domain       | None         |
 
-**Web Interface** failing past the grace period means the server did not come up; check the service logs. A start that fails before it, logging `Creating the admin account failed`, means Pocket ID rejected the package's initial-admin request; the log line carries Pocket ID's own error.
+**Web Interface** failing past the grace period means Pocket ID is not serving requests; check the service logs. Before this check begins, the temporary server waits for any database upgrade and creates the admin if needed. `Creating the admin account failed` means Pocket ID rejected that request; the log line carries Pocket ID's own error.
 
 **Primary URL** always succeeds while the service runs, with a message saying whether the domain is public or private — and for a private domain, that clients must be on the LAN or a VPN and trust the Root CA. It checks configuration only, not whether the URL is reachable. A primary domain removed from the interface stops the service and raises **Set Primary URL** instead.
 
@@ -148,7 +148,7 @@ Two checks: whether the server is up, and what kind of domain its primary URL is
 
 ## Backups and Restore
 
-The `main` volume is copied wholesale, so a backup contains both SQLite databases, Pocket ID's key material and `store.json`, including `ENCRYPTION_KEY`. Nothing is excluded and nothing rebuilds on restore. A restored instance is usable once its primary domain exists on the interface; see [Tasks](#tasks).
+The `main` volume is copied wholesale, so a backup contains both SQLite databases, Pocket ID's key material and `store.json`, including `ENCRYPTION_KEY`. The cache is outside the backup and rebuilds as needed. A restored instance needs its primary domain on the interface; see [Tasks](#tasks). If the restored database needs a major upgrade, the first start also needs access to GitHub to download the upgrade tool.
 
 ---
 
@@ -160,7 +160,7 @@ The `main` volume is copied wholesale, so a backup contains both SQLite database
 4. **The primary URL is effectively permanent.** Passkeys and client issuer configuration are bound to it.
 5. **No `/setup` wizard.** The package creates the first admin (`admin`, with a placeholder email) on first start; sign in with **Create Login Link**.
 6. **Anonymous analytics are off.** `ANALYTICS_DISABLED=true` stops the instance heartbeat upstream sends by default.
-7. **HTTPS callback URLs only.** `ALLOW_INSECURE_CALLBACK_URLS` is not exposed, so Pocket ID refuses a client callback URL that uses plain `http://`, other than to localhost.
+7. **Plain HTTP callbacks are limited to loopback.** `ALLOW_INSECURE_CALLBACK_URLS` is not exposed.
 
 ---
 
