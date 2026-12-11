@@ -42,22 +42,14 @@ export const createLoginLink = sdk.Action.withInput(
       mount,
       'create-login-link',
       async (sub) =>
-        sub.execFail(
-          [
-            '/app/docker/entrypoint.sh',
-            '/app/pocket-id',
-            'one-time-access-token',
-            input.user,
-          ],
-          {
-            env: {
-              APP_URL: (await primaryUrl.bestUsable(effects).once()) ?? '',
-              ENCRYPTION_KEY: (await storeJson
-                .read((s) => s.ENCRYPTION_KEY)
-                .once())!,
-            },
+        sub.execFail(['/app/pocket-id', 'one-time-access-token', input.user], {
+          env: {
+            APP_URL: (await primaryUrl.bestUsable(effects).once()) ?? '',
+            ENCRYPTION_KEY: (await storeJson
+              .read((s) => s.ENCRYPTION_KEY)
+              .once())!,
           },
-        ),
+        }),
     )
     const link = String(stdout).match(/\S+\/lc\/\S+/)?.[0]
     if (!link) throw new Error(i18n('Pocket ID did not return a login link.'))

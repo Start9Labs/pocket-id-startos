@@ -24,7 +24,7 @@ Once it is set, **Open UI** opens Pocket ID at that domain. Passkeys are bound t
 2. Run the **Set Primary URL** task and choose that domain.
 3. Start the service. Pocket ID creates your admin account. Its username is `admin`, and you can change it in step 5.
 4. Run the **Create Login Link** task. Open the link it shows within an hour, in a browser on a device that supports passkeys; it signs you in as `admin`, and Pocket ID asks you to register a passkey.
-5. In Pocket ID, open **Account Details** and change the username and the placeholder email (`admin@` followed by your domain) to your own. Do this before you connect any services: some match accounts by username or email.
+5. In Pocket ID, open **My account** and change the username and the placeholder email (`admin@` followed by your domain) to your own. Do this before you connect any services: some match accounts by username or email.
 
 The **Primary URL** health check shows whether Pocket ID is on a public or private domain. If you remove that domain, Pocket ID can't start until you either add it back or run **Set Primary URL** and choose a new one.
 
@@ -36,6 +36,6 @@ If you, or anyone you've invited, loses every passkey, run the **Create Login Li
 
 For each service that should sign in through Pocket ID:
 
-1. In Pocket ID's admin UI, open **OIDC Clients** and add a client. Enter the service's callback URL, found in its own documentation or in Pocket ID's [client examples](https://pocket-id.org/docs/client-examples). Optionally restrict the client to a user group.
+1. In Pocket ID's admin UI, open **Clients** and add a client. Enter the service's callback URL, found in its own documentation or in Pocket ID's [client examples](https://pocket-id.org/docs/client-examples). Use `https://` for callbacks outside localhost. Optionally restrict the client to a user group.
 2. Copy the client ID and client secret that Pocket ID shows.
 3. In the service's own settings, enter the client ID, the client secret, and the discovery URL: your primary URL followed by `/.well-known/openid-configuration`.
