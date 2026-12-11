@@ -2,7 +2,14 @@ import { storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 import { primaryUrl } from './primaryUrl'
 import { sdk } from './sdk'
-import { httpInterfaceId, mount, uiMultiHostId, uiPort } from './utils'
+import {
+  chownRecursive,
+  httpInterfaceId,
+  mount,
+  pocketIdUid,
+  uiMultiHostId,
+  uiPort,
+} from './utils'
 
 export const main = sdk.setupMain(async ({ effects }) => {
   console.info(i18n('Starting Pocket ID!'))
@@ -38,6 +45,16 @@ export const main = sdk.setupMain(async ({ effects }) => {
   }
 
   return sdk.Daemons.of(effects)
+    .addOneshot('chown', {
+      subcontainer: null,
+      exec: {
+        fn: async () => {
+          await chownRecursive(sdk.volumes.main.path, pocketIdUid)
+          return null
+        },
+      },
+      requires: [],
+    })
     .addOneshot('create-admin', {
       subcontainer: null,
       exec: {
@@ -92,9 +109,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
               },
               requires: ['bootstrap'],
             })
-            .runUntilSuccess(120_000),
+            .runUntilSuccess(600_000),
       },
-      requires: [],
+      requires: ['chown'],
     })
     .addDaemon('primary', {
       subcontainer: await sdk.SubContainer.of(
