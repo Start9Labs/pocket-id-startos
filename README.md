@@ -38,7 +38,7 @@ The package runs the upstream image unmodified, with temporary subcontainers for
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Image         | `ghcr.io/pocket-id/pocket-id` (upstream, unmodified)                                                                                                                                         |
 | Architectures | x86_64, aarch64                                                                                                                                                                              |
-| Entrypoint    | Upstream `/app/pocket-id`, running as user `65532`; a startup oneshot gives that user ownership of `/app/data` |
+| Entrypoint    | Upstream `/app/pocket-id`, running as user `65532`; a startup oneshot gives that user ownership of `/app/data`                                                                               |
 | Subcontainers | `pocket-id-sub` — the Pocket ID server; `pocket-id-bootstrap` — temporary, loopback-only initial-admin setup; `create-login-link` — temporary, runs the upstream `one-time-access-token` CLI |
 
 ---
@@ -47,9 +47,9 @@ The package runs the upstream image unmodified, with temporary subcontainers for
 
 All state lives on one volume, which also holds the package's `store.json`. Pocket ID's cache (GeoLite database, default profile pictures) lives at `/app/cache` in the container and is rebuilt as needed.
 
-| Volume | Mount Point | Contents                                                       |
-| ------ | ----------- | -------------------------------------------------------------- |
-| `main` | `/app/data`  | SQLite databases (`pocket-id.db`, `francis.db`), uploads, Pocket ID key material, `store.json` |
+| Volume | Mount Point | Contents                                                                                       |
+| ------ | ----------- | ---------------------------------------------------------------------------------------------- |
+| `main` | `/app/data` | SQLite databases (`pocket-id.db`, `francis.db`), uploads, Pocket ID key material, `store.json` |
 
 ---
 
