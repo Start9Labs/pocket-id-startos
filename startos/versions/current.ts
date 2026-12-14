@@ -5,6 +5,8 @@ export const current = VersionInfo.of({
   releaseNotes: {
     en_US: `Updated Pocket ID to 3.1.0.
 
+**Updating from v2?** Take a backup first. The first start upgrades the database and needs access to GitHub to download the upgrade tool. Do not stop Pocket ID during the upgrade. Returning to v2 requires restoring the backup. See the [upgrade guide](https://pocket-id.org/docs/setup/upgrade-to-v3).
+
 **Features**
 
 - Set application images from a URL
@@ -19,6 +21,8 @@ export const current = VersionInfo.of({
 
 [Full release notes](https://github.com/pocket-id/pocket-id/releases/tag/v3.1.0)`,
     es_ES: `Pocket ID actualizado a 3.1.0.
+
+**¿Actualiza desde la versión 2?** Haga primero una copia de seguridad. El primer inicio actualiza la base de datos y necesita acceso a GitHub para descargar la herramienta de actualización. No detenga Pocket ID durante la actualización. Para volver a la versión 2, restaure la copia. Consulte la [guía de actualización](https://pocket-id.org/docs/setup/upgrade-to-v3).
 
 **Novedades**
 
@@ -35,6 +39,8 @@ export const current = VersionInfo.of({
 [Notas completas](https://github.com/pocket-id/pocket-id/releases/tag/v3.1.0)`,
     de_DE: `Pocket ID auf 3.1.0 aktualisiert.
 
+**Update von Version 2?** Erstellen Sie zuerst ein Backup. Beim ersten Start wird die Datenbank aktualisiert. Dazu muss das Upgrade-Werkzeug von GitHub heruntergeladen werden. Beenden Sie Pocket ID während des Upgrades nicht. Für die Rückkehr zu Version 2 müssen Sie das Backup wiederherstellen. Siehe [Upgrade-Anleitung](https://pocket-id.org/docs/setup/upgrade-to-v3).
+
 **Neuerungen**
 
 - Anwendungsbilder lassen sich über eine URL festlegen
@@ -50,6 +56,8 @@ export const current = VersionInfo.of({
 [Vollständige Versionshinweise](https://github.com/pocket-id/pocket-id/releases/tag/v3.1.0)`,
     pl_PL: `Zaktualizowano Pocket ID do 3.1.0.
 
+**Aktualizacja z wersji 2?** Najpierw wykonaj kopię zapasową. Pierwsze uruchomienie aktualizuje bazę danych i wymaga dostępu do GitHuba, aby pobrać narzędzie aktualizacji. Nie zatrzymuj Pocket ID podczas aktualizacji. Powrót do wersji 2 wymaga przywrócenia kopii. Zobacz [przewodnik aktualizacji](https://pocket-id.org/docs/setup/upgrade-to-v3).
+
 **Nowości**
 
 - Obrazy aplikacji można ustawić z adresu URL
@@ -64,6 +72,8 @@ export const current = VersionInfo.of({
 
 [Pełne informacje o wydaniu](https://github.com/pocket-id/pocket-id/releases/tag/v3.1.0)`,
     fr_FR: `Pocket ID mis à jour vers 3.1.0.
+
+**Vous passez de la version 2 à la version 3 ?** Faites d’abord une sauvegarde. Le premier démarrage met à niveau la base de données et nécessite un accès à GitHub pour télécharger l’outil de mise à niveau. N’arrêtez pas Pocket ID pendant cette opération. Pour revenir à la version 2, restaurez la sauvegarde. Consultez le [guide de mise à niveau](https://pocket-id.org/docs/setup/upgrade-to-v3).
 
 **Nouveautés**
 
