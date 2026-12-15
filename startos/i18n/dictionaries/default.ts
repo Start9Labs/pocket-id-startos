@@ -21,10 +21,8 @@ const dict = {
   'Open this link within one hour in a browser that can register a passkey. It signs you in once; add a passkey when Pocket ID asks.': 17,
   'Choose the permanent primary URL for your Pocket ID instance. It must be a public or private domain, so add one to the Web UI interface first. Passkeys are scoped to this URL and the URL becomes the OIDC issuer — this cannot be changed later without invalidating registered passkeys.': 18,
   'Pocket ID cannot start without a primary URL. Run Set Primary URL, then start the service.': 19,
-  'Public domain. Any service that supports OIDC can sign in through it.': 20,
-  "Private domain. Reachable only on your LAN or VPN, and only by services that trust your server's Root CA.": 21,
-  'Username or email': 22,
-  'An existing username or email. The admin account Pocket ID created on first start is "admin".': 23,
+  'Username or email': 20,
+  'An existing username or email. The admin account Pocket ID created on first start is "admin".': 21,
 } as const
 
 /**

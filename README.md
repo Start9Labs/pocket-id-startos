@@ -133,16 +133,11 @@ A restore onto a server that lacks the backed-up primary domain raises **Set Pri
 
 ## Health Checks
 
-Two checks: whether Pocket ID is ready to serve requests, and what kind of domain its primary URL is.
-
 | Check         | Probes                                                | Grace period |
 | ------------- | ----------------------------------------------------- | ------------ |
 | Web Interface | Successful HTTP response from `/healthz` on port 1411 | 30s          |
-| Primary URL   | Whether `APP_URL` is a public or private domain       | None         |
 
 **Web Interface** failing past the grace period means Pocket ID is not serving requests; check the service logs. Before this check begins, the temporary server waits for any database upgrade and creates the admin if needed. `Creating the admin account failed` means Pocket ID rejected that request; the log line carries Pocket ID's own error.
-
-**Primary URL** always succeeds while the service runs, with a message saying whether the domain is public or private — and for a private domain, that clients must be on the LAN or a VPN and trust the Root CA. It checks configuration only, not whether the URL is reachable. A primary domain removed from the interface stops the service and raises **Set Primary URL** instead.
 
 ---
 
@@ -194,5 +189,4 @@ oneshots:
   - create-admin
 health_checks:
   - primary
-  - primary-url
 ```

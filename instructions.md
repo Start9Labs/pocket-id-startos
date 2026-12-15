@@ -26,7 +26,7 @@ Once it is set, **Open UI** opens Pocket ID at that domain. Passkeys are bound t
 4. Run the **Create Login Link** task. Open the link it shows within an hour, in a browser on a device that supports passkeys; it signs you in as `admin`, and Pocket ID asks you to register a passkey.
 5. In Pocket ID, open **My account** and change the username and the placeholder email (`admin@` followed by your domain) to your own. Do this before you connect any services: some match accounts by username or email.
 
-The **Primary URL** health check shows whether Pocket ID is on a public or private domain. If you remove that domain, Pocket ID can't start until you either add it back or run **Set Primary URL** and choose a new one.
+If you remove the primary URL's domain, Pocket ID can't start until you either add it back or run **Set Primary URL** and choose a new one.
 
 ## Getting back in
 

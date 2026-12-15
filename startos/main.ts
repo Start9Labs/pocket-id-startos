@@ -3,14 +3,7 @@ import { storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 import { primaryUrl } from './primaryUrl'
 import { sdk } from './sdk'
-import {
-  chownRecursive,
-  httpInterfaceId,
-  mount,
-  pocketIdUid,
-  uiMultiHostId,
-  uiPort,
-} from './utils'
+import { chownRecursive, mount, pocketIdUid, uiPort } from './utils'
 
 export const main = sdk.setupMain(async ({ effects }) => {
   console.info(i18n('Starting Pocket ID!'))
@@ -25,16 +18,6 @@ export const main = sdk.setupMain(async ({ effects }) => {
         'Pocket ID cannot start without a primary URL. Run Set Primary URL, then start the service.',
       ),
     )
-
-  const isPublic = await sdk.host
-    .getOwn(effects, uiMultiHostId, (host) =>
-      Object.values(host?.bindings ?? {})
-        .flatMap((b) => Object.values(b.interfaces))
-        .find((i) => i.id === httpInterfaceId)
-        ?.addressInfo.filter({ visibility: 'public', kind: 'domain' })
-        .hostnames.some((h) => new URL(appUrl).hostname === h.hostname),
-    )
-    .const()
 
   const loopback = '127.0.0.1'
   const bootstrapPort = 1412
@@ -148,21 +131,5 @@ export const main = sdk.setupMain(async ({ effects }) => {
         fn: checkReady(uiPort),
       },
       requires: ['create-admin'],
-    })
-    .addHealthCheck('primary-url', {
-      ready: {
-        display: i18n('Primary URL'),
-        fn: () => ({
-          result: 'success',
-          message: isPublic
-            ? i18n(
-                'Public domain. Any service that supports OIDC can sign in through it.',
-              )
-            : i18n(
-                "Private domain. Reachable only on your LAN or VPN, and only by services that trust your server's Root CA.",
-              ),
-        }),
-      },
-      requires: [],
     })
 })
