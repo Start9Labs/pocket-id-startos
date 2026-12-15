@@ -23,14 +23,16 @@ Once it is set, **Open UI** opens Pocket ID at that domain. Passkeys are bound t
 1. Add a public or private domain to the Web UI interface.
 2. Run the **Set Primary URL** task and choose that domain.
 3. Start the service. On its first start, Pocket ID creates one account, with the username `admin`. It has no passkey yet.
-4. Run the **Create Login Link** task, leaving the username as `admin`. Open the link it shows within an hour, in a browser on a device that supports passkeys; it signs you in to that account, and Pocket ID asks you to register a passkey.
+4. Run the **Create Login Link** task with the `admin` account selected. Open the link it shows within an hour, in a browser on a device that supports passkeys; it signs you in to that account, and Pocket ID asks you to register a passkey.
 5. In Pocket ID, open **My account** and change the username and the placeholder email (`admin@` followed by your domain) to your own. Do this before you connect any services: some match accounts by username or email.
 
 If you remove the primary URL's domain, Pocket ID can't start until you either add it back or run **Set Primary URL** and choose a new one.
 
 ## Getting back in
 
-If you, or anyone you've invited, loses every passkey, run the **Create Login Link** action with that person's username or email. The one-time link it returns signs them in once so they can register a new passkey. It never creates an account; add new users in Pocket ID's admin UI.
+If someone you've invited loses every passkey, give them a login code from Pocket ID's admin UI.
+
+If an admin loses every passkey, run the **Create Login Link** action and choose their account. The one-time link it returns signs them in once so they can register a new passkey.
 
 ## Connecting a service
 

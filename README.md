@@ -32,14 +32,14 @@
 
 ## Image and Container Runtime
 
-The package runs the upstream image unmodified, with temporary subcontainers for startup setup and login-link creation.
+The package runs the upstream image unmodified, with temporary subcontainers for startup setup and login-link creation, plus a small Alpine image with the `sqlite3` CLI that reads the admin accounts for **Create Login Link**.
 
-| Property      | Value                                                                                                                                                                                        |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Image         | `ghcr.io/pocket-id/pocket-id` (upstream, unmodified)                                                                                                                                         |
-| Architectures | x86_64, aarch64                                                                                                                                                                              |
-| Entrypoint    | Upstream `/app/pocket-id`, running as user `65532`; a startup oneshot gives that user ownership of `/app/data`                                                                               |
-| Subcontainers | `pocket-id-sub` — the Pocket ID server; `pocket-id-bootstrap` — temporary, loopback-only initial-admin setup; `create-login-link` — temporary, runs the upstream `one-time-access-token` CLI |
+| Property      | Value                                                                                                                                                                                                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Images        | `pocket-id`: `ghcr.io/pocket-id/pocket-id` (upstream, unmodified); `sqlite`: built from `Dockerfile.sqlite` (Alpine plus `sqlite3`)                                                                                                                                                         |
+| Architectures | x86_64, aarch64                                                                                                                                                                                                                                                                             |
+| Entrypoint    | Upstream `/app/pocket-id`, running as user `65532`; a startup oneshot gives that user ownership of `/app/data`                                                                                                                                                                              |
+| Subcontainers | `pocket-id-sub` — the Pocket ID server; `pocket-id-bootstrap` — temporary, loopback-only initial-admin setup; `create-login-link` — temporary, runs the upstream `one-time-access-token` CLI; `list-admins` — temporary, `sqlite` image, reads the admin accounts read-only as user `65532` |
 
 ---
 
@@ -114,7 +114,7 @@ Two actions: one picks the primary URL, the other is the package's sign-in and r
 
 **Set Primary URL** — run at first setup, and again only if the chosen domain has been removed from the interface. It offers only the Web UI interface's HTTPS domains, writes `APP_URL` to `store.json`, and restarts the service if it is running. Re-running it with the same URL is harmless; choosing a different URL invalidates every registered passkey and every client service's issuer configuration, so all users re-enroll and every client's discovery URL must be updated. No output.
 
-**Create Login Link** — run once after the first start to sign in as `admin`, and again whenever a user has lost every passkey. Takes a username or email (default `admin`), runs upstream's `pocket-id one-time-access-token` in a temporary subcontainer against the live database, and returns the `<APP_URL>/lc/<token>` link, masked, with a QR code. The link signs that user in once and expires after an hour; each run mints a new one and earlier unused links stay valid until they expire. It never creates an account: an unknown username or email fails with `user not found`. Available only while the service is running.
+**Create Login Link** — run once after the first start to sign in as `admin`, and again whenever an admin has lost every passkey. Its form is a dropdown of Pocket ID's enabled admin accounts (`username (email)`), read from `pocket-id.db`'s `users` table when the form opens; with a single admin it is preselected. Other users get a login code from an admin in Pocket ID's admin UI. The action runs upstream's `pocket-id one-time-access-token` in a temporary subcontainer against the live database, and returns the `<APP_URL>/lc/<token>` link, masked, with a QR code. The link signs that admin in once and expires after an hour; each run mints a new one and earlier unused links stay valid until they expire. It never creates an account. Available only while the service is running.
 
 ---
 
@@ -163,9 +163,12 @@ The `main` volume is copied wholesale, so a backup contains both SQLite database
 
 ```yaml
 package_id: pocket-id
-image: ghcr.io/pocket-id/pocket-id
+images:
+  pocket-id: ghcr.io/pocket-id/pocket-id
+  sqlite: Dockerfile.sqlite
 architectures: [x86_64, aarch64]
-subcontainers: [pocket-id-sub, pocket-id-bootstrap, create-login-link]
+subcontainers:
+  [pocket-id-sub, pocket-id-bootstrap, create-login-link, list-admins]
 volumes:
   main: /app/data
 file_models:
