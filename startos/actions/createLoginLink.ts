@@ -10,7 +10,7 @@ const inputSpec = InputSpec.of({
   user: Value.text({
     name: i18n('Username or email'),
     description: i18n(
-      'An existing username or email. The admin account Pocket ID created on first start is "admin".',
+      'The username or email of an existing account. This action does not create accounts. On first setup, keep "admin": it is the only account, created when Pocket ID first started.',
     ),
     default: 'admin',
     required: true,

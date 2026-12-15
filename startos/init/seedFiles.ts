@@ -11,7 +11,7 @@ export const seedFiles = sdk.setupOnInit(async (effects, kind) => {
     })
     await sdk.action.createOwnTask(effects, createLoginLink, 'important', {
       reason: i18n(
-        'Sign in to the admin account Pocket ID created, named "admin", and register your passkey. You can change its username and email afterwards in My account.',
+        'Pocket ID created one account when it first started, with the username "admin". Run this with "admin" to get a link that signs you in to that account, then register your passkey. You can change the username and email afterwards in My account.',
       ),
     })
   } else {
