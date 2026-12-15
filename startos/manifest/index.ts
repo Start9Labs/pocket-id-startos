@@ -19,5 +19,9 @@ export const manifest = setupManifest({
       source: { dockerTag: `${dockerImage}:${dockerVersion}` },
       arch: ['x86_64', 'aarch64'],
     },
+    sqlite: {
+      source: { dockerBuild: { dockerfile: 'Dockerfile.sqlite' } },
+      arch: ['x86_64', 'aarch64'],
+    },
   },
 })
