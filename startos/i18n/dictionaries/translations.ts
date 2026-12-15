@@ -24,6 +24,8 @@ export default {
     19: 'Pocket ID no puede iniciarse sin una URL principal. Ejecute Establecer URL principal y luego inicie el servicio.',
     20: 'Cuenta de administrador',
     21: 'La cuenta de administrador en la que iniciar sesión. Los demás usuarios reciben un código de inicio de sesión de un administrador en Pocket ID.',
+    22: 'Esta cuenta ya no es la de un administrador habilitado. Vuelva a abrir Crear enlace de acceso.',
+    23: 'Ni el nombre de usuario ni el correo identifican a este administrador sin ambigüedad.',
   },
   de_DE: {
     0: 'Starte Pocket ID!',
@@ -48,6 +50,8 @@ export default {
     19: 'Pocket ID kann ohne primäre URL nicht starten. Führen Sie „Primäre URL festlegen“ aus und starten Sie dann den Dienst.',
     20: 'Administratorkonto',
     21: 'Das Administratorkonto, bei dem Sie sich anmelden. Andere Benutzer erhalten einen Anmeldecode von einem Administrator in Pocket ID.',
+    22: 'Dieses Konto ist kein aktives Administratorkonto mehr. Öffnen Sie „Anmeldelink erstellen“ erneut.',
+    23: 'Weder Benutzername noch E-Mail identifizieren dieses Administratorkonto eindeutig.',
   },
   pl_PL: {
     0: 'Uruchamianie Pocket ID!',
@@ -72,6 +76,8 @@ export default {
     19: 'Pocket ID nie może się uruchomić bez głównego adresu URL. Uruchom „Ustaw główny URL”, a następnie uruchom usługę.',
     20: 'Konto administratora',
     21: 'Konto administratora, na które chcesz się zalogować. Pozostali użytkownicy otrzymują kod logowania od administratora w Pocket ID.',
+    22: 'To konto nie jest już aktywnym kontem administratora. Otwórz ponownie „Utwórz link logowania”.',
+    23: 'Ani nazwa użytkownika, ani e-mail nie identyfikują tego administratora jednoznacznie.',
   },
   fr_FR: {
     0: 'Démarrage de Pocket ID !',
@@ -96,5 +102,7 @@ export default {
     19: "Pocket ID ne peut pas démarrer sans URL principale. Exécutez « Définir l'URL principale », puis démarrez le service.",
     20: 'Compte administrateur',
     21: "Le compte administrateur auquel vous connecter. Les autres utilisateurs reçoivent un code de connexion d'un administrateur dans Pocket ID.",
+    22: "Ce compte n'est plus un compte administrateur actif. Rouvrez « Créer un lien de connexion ».",
+    23: "Ni le nom d'utilisateur ni l'e-mail n'identifient cet administrateur sans ambiguïté.",
   },
 } satisfies Record<string, LangDict>

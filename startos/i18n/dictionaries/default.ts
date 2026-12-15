@@ -23,6 +23,8 @@ const dict = {
   'Pocket ID cannot start without a primary URL. Run Set Primary URL, then start the service.': 19,
   'Admin account': 20,
   'The admin account to sign in to. Other users get a login code from an admin in Pocket ID.': 21,
+  'This account is no longer an enabled admin. Reopen Create Login Link.': 22,
+  'This admin does not have an unambiguous username or email.': 23,
 } as const
 
 /**
