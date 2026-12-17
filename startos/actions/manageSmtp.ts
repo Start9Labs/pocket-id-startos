@@ -2,7 +2,7 @@ import { smtpPrefill } from '@start9labs/start-sdk'
 import { storeJson } from '../fileModels/store.json'
 import { i18n } from '../i18n'
 import { sdk } from '../sdk'
-import { smtpOverrides } from '../utils'
+import { retainCustomSmtpPassword, smtpOverrides } from '../utils'
 
 const { InputSpec } = sdk
 
@@ -12,7 +12,7 @@ export const manageSmtp = sdk.Action.withInput(
   async () => ({
     name: i18n('Configure SMTP'),
     description: i18n(
-      "Send Pocket ID's emails (login codes, invitations, email verification and new sign-in alerts) through the StartOS system SMTP server or your own. Disabled leaves SMTP to Pocket ID's admin UI.",
+      "Send Pocket ID's emails (login codes, invitations, email verification and new sign-in alerts) through the StartOS system SMTP server or your own. Leave the Custom password blank to keep it for the same connection settings. Disabled leaves SMTP to Pocket ID's admin UI.",
     ),
     warning: null,
     allowedStatuses: 'any',
@@ -28,8 +28,7 @@ export const manageSmtp = sdk.Action.withInput(
       // Optional action text fields reject empty strings.
       smtp.value.customFrom ||= null
     } else if (smtp?.selection === 'custom') {
-      const credentials = smtp.value.provider.value
-      credentials.password ||= null
+      smtp.value.provider.value.password = null
     }
     return { smtp: smtpPrefill(smtp) }
   },
@@ -39,12 +38,16 @@ export const manageSmtp = sdk.Action.withInput(
       smtp.selection === 'system'
         ? await sdk.getSystemSmtp(effects).once()
         : null
-    if (!smtpOverrides(smtp, systemSmtp))
-      throw new Error(
-        i18n(
-          'Managed SMTP needs a valid server, sender address, username and password. To use a relay without authentication, choose Disabled and set it up in Pocket ID.',
-        ),
-      )
-    return storeJson.update(effects, (s) => s && { ...s, smtp })
+    return storeJson.update(effects, (store) => {
+      if (!store) return null
+      const next = retainCustomSmtpPassword(smtp, store.smtp)
+      if (!smtpOverrides(next, systemSmtp))
+        throw new Error(
+          i18n(
+            'Managed SMTP needs a valid server, sender address, username and password. To use a relay without authentication, choose Disabled and set it up in Pocket ID.',
+          ),
+        )
+      return { ...store, smtp: next }
+    })
   },
 )

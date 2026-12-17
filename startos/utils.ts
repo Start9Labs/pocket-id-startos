@@ -27,6 +27,51 @@ export function getEncryptionKey() {
 
 const smtpAddress = z.email({ pattern: z.regexes.rfc5322Email })
 
+type CustomSmtp = Extract<SmtpSelection, { selection: 'custom' }>
+
+function resolveCustomSmtp(selection: CustomSmtp): T.SmtpValue {
+  const { password, security, ...smtp } = selection.value.provider.value
+  return {
+    ...smtp,
+    password,
+    port: Number(security.value.port),
+    security: security.selection,
+  }
+}
+
+// A blank password retains the saved credential only for the same connection.
+export function retainCustomSmtpPassword(
+  submitted: SmtpSelection,
+  saved: SmtpSelection,
+): SmtpSelection {
+  if (submitted.selection !== 'custom' || saved.selection !== 'custom')
+    return submitted
+
+  const next = resolveCustomSmtp(submitted)
+  const previous = resolveCustomSmtp(saved)
+  if (
+    next.password ||
+    !previous.password ||
+    next.host !== previous.host ||
+    next.port !== previous.port ||
+    next.security !== previous.security ||
+    next.username !== previous.username
+  )
+    return submitted
+
+  const { provider } = submitted.value
+  return {
+    ...submitted,
+    value: {
+      ...submitted.value,
+      provider: {
+        ...provider,
+        value: { ...provider.value, password: previous.password },
+      },
+    },
+  }
+}
+
 function resolveSmtp(
   selection: Exclude<SmtpSelection, { selection: 'disabled' }>,
   system: T.SmtpValue | null,
@@ -36,14 +81,7 @@ function resolveSmtp(
       system && { ...system, from: selection.value.customFrom || system.from }
     )
   }
-
-  const { password, security, ...smtp } = selection.value.provider.value
-  return {
-    ...smtp,
-    password,
-    port: Number(security.value.port),
-    security: security.selection,
-  }
+  return resolveCustomSmtp(selection)
 }
 
 // An empty object delegates to Pocket ID. Null for unavailable managed SMTP.
