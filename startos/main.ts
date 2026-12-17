@@ -61,6 +61,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
       SMTP_USER: smtp.username,
       SMTP_PASSWORD: smtp.password ?? '',
       SMTP_TLS: smtp.security,
+      SMTP_SKIP_CERT_VERIFY: 'false',
     }),
   }
 
