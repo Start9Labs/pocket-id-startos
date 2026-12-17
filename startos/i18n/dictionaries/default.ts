@@ -26,7 +26,9 @@ const dict = {
   'This account is no longer an enabled admin. Reopen Create Login Link.': 22,
   'This admin does not have an unambiguous username or email.': 23,
   'Configure SMTP': 24,
-  "Send Pocket ID's emails (login codes, invitations, email verification and new sign-in alerts) through the StartOS system SMTP server or your own. While one is set, Pocket ID's own SMTP settings are locked. Disabled leaves them to Pocket ID's admin UI.": 25,
+  "Send Pocket ID's emails (login codes, invitations, email verification and new sign-in alerts) through the StartOS system SMTP server or your own. Enter the password each time you save Custom settings. Disabled leaves SMTP to Pocket ID's admin UI.": 25,
+  'Managed SMTP needs a valid server, sender address, username and password. To use a relay without authentication, choose Disabled and set it up in Pocket ID.': 26,
+  'Pocket ID email is off because managed SMTP is unavailable.': 27,
 } as const
 
 /**

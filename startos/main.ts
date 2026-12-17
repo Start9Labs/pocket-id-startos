@@ -1,10 +1,15 @@
 import { once } from 'node:events'
-import { type T } from '@start9labs/start-sdk'
 import { storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 import { primaryUrl } from './primaryUrl'
 import { sdk } from './sdk'
-import { chownRecursive, mount, pocketIdUid, uiPort } from './utils'
+import {
+  chownRecursive,
+  mount,
+  pocketIdUid,
+  smtpOverrides,
+  uiPort,
+} from './utils'
 
 export const main = sdk.setupMain(async ({ effects }) => {
   console.info(i18n('Starting Pocket ID!'))
@@ -20,20 +25,14 @@ export const main = sdk.setupMain(async ({ effects }) => {
       ),
     )
 
-  let smtp: T.SmtpValue | null = null
-  if (store.smtp.selection === 'system') {
-    smtp = await sdk.getSystemSmtp(effects).const()
-    const { customFrom } = store.smtp.value
-    if (smtp && customFrom) smtp.from = customFrom
-  } else if (store.smtp.selection === 'custom') {
-    const { security, password, ...rest } = store.smtp.value.provider.value
-    smtp = {
-      ...rest,
-      password: password ?? null,
-      port: Number(security.value.port),
-      security: security.selection,
-    }
-  }
+  const { smtp } = store
+  const systemSmtp =
+    smtp.selection === 'system' ? await sdk.getSystemSmtp(effects).const() : null
+  const smtpEnv = smtpOverrides(smtp, systemSmtp)
+  if (!smtpEnv)
+    console.warn(
+      i18n('Pocket ID email is off because managed SMTP is unavailable.'),
+    )
 
   const loopback = '127.0.0.1'
   const bootstrapPort = 1412
@@ -52,17 +51,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     TRUST_PROXY: 'true',
     ANALYTICS_DISABLED: 'true',
     VERSION_CHECK_DISABLED: 'true',
-    ...(smtp && {
-      SMTP_ENABLED: 'true',
-      SMTP_HOST: smtp.host,
-      SMTP_PORT: String(smtp.port),
-      // Pocket ID takes a bare address and sends under its app name.
-      SMTP_FROM: smtp.from.match(/<([^>]+)>/)?.[1] ?? smtp.from,
-      SMTP_USER: smtp.username,
-      SMTP_PASSWORD: smtp.password ?? '',
-      SMTP_TLS: smtp.security,
-      SMTP_SKIP_CERT_VERIFY: 'false',
-    }),
+    ...(smtpEnv ?? { SMTP_ENABLED: 'false' }),
   }
 
   return sdk.Daemons.of(effects)

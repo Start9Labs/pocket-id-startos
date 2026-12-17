@@ -27,7 +27,9 @@ export default {
     22: 'Esta cuenta ya no es la de un administrador habilitado. Vuelva a abrir Crear enlace de acceso.',
     23: 'Ni el nombre de usuario ni el correo identifican a este administrador sin ambigüedad.',
     24: 'Configurar SMTP',
-    25: 'Envía los correos de Pocket ID (códigos de inicio de sesión, invitaciones, verificación de correo y avisos de nuevos inicios de sesión) a través del servidor SMTP del sistema StartOS o del suyo propio. Mientras haya uno configurado, los ajustes SMTP propios de Pocket ID quedan bloqueados. Desactivado los deja en manos de la interfaz de administración de Pocket ID.',
+    25: 'Envía los correos de Pocket ID (códigos de inicio de sesión, invitaciones, verificación de correo y avisos de nuevos inicios de sesión) a través del servidor SMTP del sistema StartOS o del suyo propio. Introduzca la contraseña cada vez que guarde la configuración personalizada. Desactivado deja SMTP en manos de la interfaz de administración de Pocket ID.',
+    26: 'El SMTP administrado necesita un servidor, una dirección de remitente, un nombre de usuario y una contraseña válidos. Para usar un servidor sin autenticación, elija Desactivado y configúrelo en Pocket ID.',
+    27: 'Pocket ID no envía correo porque el SMTP administrado no está disponible.',
   },
   de_DE: {
     0: 'Starte Pocket ID!',
@@ -55,7 +57,9 @@ export default {
     22: 'Dieses Konto ist kein aktives Administratorkonto mehr. Öffnen Sie „Anmeldelink erstellen“ erneut.',
     23: 'Weder Benutzername noch E-Mail identifizieren dieses Administratorkonto eindeutig.',
     24: 'SMTP konfigurieren',
-    25: 'Versendet die E-Mails von Pocket ID (Anmeldecodes, Einladungen, E-Mail-Bestätigung und Hinweise auf neue Anmeldungen) über den System-SMTP-Server von StartOS oder Ihren eigenen. Solange einer eingerichtet ist, sind die eigenen SMTP-Einstellungen von Pocket ID gesperrt. „Deaktiviert“ überlässt sie der Admin-Oberfläche von Pocket ID.',
+    25: 'Versendet die E-Mails von Pocket ID (Anmeldecodes, Einladungen, E-Mail-Bestätigung und Hinweise auf neue Anmeldungen) über den System-SMTP-Server von StartOS oder Ihren eigenen. Geben Sie das Passwort bei jedem Speichern eigener Einstellungen ein. „Deaktiviert“ überlässt SMTP der Admin-Oberfläche von Pocket ID.',
+    26: 'Verwaltetes SMTP erfordert einen gültigen Server, eine Absenderadresse, einen Benutzernamen und ein Passwort. Für einen Server ohne Anmeldung wählen Sie „Deaktiviert“ und richten ihn in Pocket ID ein.',
+    27: 'Pocket ID versendet keine E-Mails, da verwaltetes SMTP nicht verfügbar ist.',
   },
   pl_PL: {
     0: 'Uruchamianie Pocket ID!',
@@ -83,7 +87,9 @@ export default {
     22: 'To konto nie jest już aktywnym kontem administratora. Otwórz ponownie „Utwórz link logowania”.',
     23: 'Ani nazwa użytkownika, ani e-mail nie identyfikują tego administratora jednoznacznie.',
     24: 'Skonfiguruj SMTP',
-    25: 'Wysyła wiadomości Pocket ID (kody logowania, zaproszenia, weryfikację adresu e-mail i powiadomienia o nowych logowaniach) przez systemowy serwer SMTP StartOS lub własny. Gdy jeden z nich jest ustawiony, własne ustawienia SMTP Pocket ID są zablokowane. Opcja Wyłączone pozostawia je w panelu administracyjnym Pocket ID.',
+    25: 'Wysyła wiadomości Pocket ID (kody logowania, zaproszenia, weryfikację adresu e-mail i powiadomienia o nowych logowaniach) przez systemowy serwer SMTP StartOS lub własny. Wpisz hasło przy każdym zapisie własnych ustawień. Opcja Wyłączone pozostawia konfigurację SMTP w panelu administracyjnym Pocket ID.',
+    26: 'Zarządzany SMTP wymaga poprawnego serwera, adresu nadawcy, nazwy użytkownika i hasła. Aby użyć serwera bez uwierzytelniania, wybierz Wyłączone i skonfiguruj go w Pocket ID.',
+    27: 'Pocket ID nie wysyła poczty, ponieważ zarządzany SMTP jest niedostępny.',
   },
   fr_FR: {
     0: 'Démarrage de Pocket ID !',
@@ -111,6 +117,8 @@ export default {
     22: "Ce compte n'est plus un compte administrateur actif. Rouvrez « Créer un lien de connexion ».",
     23: "Ni le nom d'utilisateur ni l'e-mail n'identifient cet administrateur sans ambiguïté.",
     24: 'Configurer SMTP',
-    25: 'Envoie les e-mails de Pocket ID (codes de connexion, invitations, vérification d’adresse et alertes de nouvelle connexion) via le serveur SMTP système de StartOS ou le vôtre. Tant que l’un d’eux est défini, les réglages SMTP propres à Pocket ID sont verrouillés. Désactivé les laisse à l’interface d’administration de Pocket ID.',
+    25: 'Envoie les e-mails de Pocket ID (codes de connexion, invitations, vérification d’adresse et alertes de nouvelle connexion) via le serveur SMTP système de StartOS ou le vôtre. Saisissez le mot de passe chaque fois que vous enregistrez les réglages personnalisés. Désactivé laisse la configuration SMTP à l’interface d’administration de Pocket ID.',
+    26: 'Le SMTP géré nécessite un serveur, une adresse d’expédition, un identifiant et un mot de passe valides. Pour utiliser un relais sans authentification, choisissez Désactivé et configurez-le dans Pocket ID.',
+    27: 'Pocket ID n’envoie pas d’e-mails, car le SMTP géré est indisponible.',
   },
 } satisfies Record<string, LangDict>
