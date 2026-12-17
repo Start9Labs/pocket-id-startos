@@ -25,6 +25,8 @@ const dict = {
   'The admin account to sign in to. Other users get a login code from an admin in Pocket ID.': 21,
   'This account is no longer an enabled admin. Reopen Create Login Link.': 22,
   'This admin does not have an unambiguous username or email.': 23,
+  'Configure SMTP': 24,
+  "Send Pocket ID's emails (login codes, invitations, email verification and new sign-in alerts) through the StartOS system SMTP server or your own. While one is set, Pocket ID's own SMTP settings are locked. Disabled leaves them to Pocket ID's admin UI.": 25,
 } as const
 
 /**
