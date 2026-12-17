@@ -66,7 +66,7 @@ The package writes no Pocket ID configuration file. It keeps its own settings in
 
 Pocket ID reads both variables on every launch, so `store.json` is authoritative. A hand edit to `APP_URL` survives, but if it is not one of the interface's HTTPS domain URLs the **Set Primary URL** task is raised and the service cannot start. Never change `ENCRYPTION_KEY`: it decrypts data already in the database.
 
-`TRUST_PROXY=true` (StartOS terminates TLS in front of the service) and `ANALYTICS_DISABLED=true` are also set on every launch, not stored.
+`TRUST_PROXY=true` (StartOS terminates TLS in front of the service), `ANALYTICS_DISABLED=true` and `VERSION_CHECK_DISABLED=true` are also set on every launch, not stored.
 
 ---
 
@@ -155,7 +155,8 @@ The `main` volume is copied wholesale, so a backup contains both SQLite database
 4. **The primary URL is effectively permanent.** Passkeys and client issuer configuration are bound to it.
 5. **No `/setup` wizard.** The package creates the first admin (`admin`, with a placeholder email) on first start; sign in with **Create Login Link**.
 6. **Anonymous analytics are off.** `ANALYTICS_DISABLED=true` stops the instance heartbeat upstream sends by default.
-7. **Plain HTTP callbacks are limited to loopback.** `ALLOW_INSECURE_CALLBACK_URLS` is not exposed.
+7. **No in-app update notice.** `VERSION_CHECK_DISABLED=true` stops Pocket ID from asking GitHub for its latest release; updates come through StartOS.
+8. **Plain HTTP callbacks are limited to loopback.** `ALLOW_INSECURE_CALLBACK_URLS` is not exposed.
 
 ---
 
@@ -178,6 +179,7 @@ startos_managed_env_vars:
   - ENCRYPTION_KEY
   - TRUST_PROXY
   - ANALYTICS_DISABLED
+  - VERSION_CHECK_DISABLED
 dependencies: none
 interfaces:
   http: { type: ui, port: 1411 }

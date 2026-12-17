@@ -9,7 +9,7 @@ export const current = VersionInfo.of({
 - New: SCIM can sync users without their groups
 - New: My apps shows up to 12 apps as tiles
 - Fix: passkey registration in Firefox on Windows
-- Fix: the update banner appears only when a newer release exists
+- Pocket ID's own update notice is off; updates come through StartOS
 
 [Full release notes](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
     es_ES: `Pocket ID actualizado a 3.2.0.
@@ -18,7 +18,7 @@ export const current = VersionInfo.of({
 - Nuevo: SCIM puede sincronizar usuarios sin sus grupos
 - Nuevo: Mis aplicaciones muestra hasta 12 aplicaciones como mosaicos
 - Corrección: el registro de passkeys en Firefox en Windows
-- Corrección: el aviso de actualización solo aparece cuando hay una versión más reciente
+- El aviso de actualización propio de Pocket ID está desactivado; las actualizaciones llegan a través de StartOS
 
 [Notas de la versión completas](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
     de_DE: `Pocket ID auf 3.2.0 aktualisiert.
@@ -27,7 +27,7 @@ export const current = VersionInfo.of({
 - Neu: SCIM kann Benutzer ohne ihre Gruppen synchronisieren
 - Neu: „Meine Apps“ zeigt bis zu 12 Apps als Kacheln
 - Behoben: Passkey-Registrierung in Firefox unter Windows
-- Behoben: Das Update-Banner erscheint nur, wenn eine neuere Version existiert
+- Der eigene Update-Hinweis von Pocket ID ist deaktiviert; Updates kommen über StartOS
 
 [Vollständige Versionshinweise](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
     pl_PL: `Zaktualizowano Pocket ID do 3.2.0.
@@ -36,7 +36,7 @@ export const current = VersionInfo.of({
 - Nowość: SCIM może synchronizować użytkowników bez ich grup
 - Nowość: „Moje aplikacje” wyświetla do 12 aplikacji jako kafelki
 - Poprawka: rejestracja passkey w Firefoksie na Windows
-- Poprawka: baner aktualizacji pojawia się tylko, gdy istnieje nowsza wersja
+- Własne powiadomienie Pocket ID o aktualizacji jest wyłączone; aktualizacje przychodzą przez StartOS
 
 [Pełne informacje o wydaniu](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
     fr_FR: `Pocket ID mis à jour vers 3.2.0.
@@ -45,7 +45,7 @@ export const current = VersionInfo.of({
 - Nouveau : SCIM peut synchroniser les utilisateurs sans leurs groupes
 - Nouveau : « Mes applications » affiche jusqu’à 12 applications en tuiles
 - Correction : l’enregistrement des passkeys dans Firefox sous Windows
-- Correction : la bannière de mise à jour n’apparaît que lorsqu’une version plus récente existe
+- La notification de mise à jour propre à Pocket ID est désactivée ; les mises à jour passent par StartOS
 
 [Notes de version complètes](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
   },

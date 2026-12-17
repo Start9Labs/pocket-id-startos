@@ -35,6 +35,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     ENCRYPTION_KEY: store.ENCRYPTION_KEY,
     TRUST_PROXY: 'true',
     ANALYTICS_DISABLED: 'true',
+    VERSION_CHECK_DISABLED: 'true',
   }
 
   return sdk.Daemons.of(effects)
