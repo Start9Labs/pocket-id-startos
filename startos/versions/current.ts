@@ -1,23 +1,53 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '3.1.0:1',
+  version: '3.2.0:0',
   releaseNotes: {
-    en_US: `Removed the Primary URL health check.
+    en_US: `Updated Pocket ID to 3.2.0.
 
-**Create Login Link** offers a list of your admin accounts. Other users get a login code from an admin in Pocket ID.`,
-    es_ES: `Se eliminó la comprobación de estado Primary URL.
+- New: signing in to an app without staying signed in no longer leaves you signed in to Pocket ID
+- New: SCIM can sync users without their groups
+- New: My apps shows up to 12 apps as tiles
+- Fix: passkey registration in Firefox on Windows
+- Fix: the update banner appears only when a newer release exists
 
-**Create Login Link** ofrece una lista de sus cuentas de administrador. Los demás usuarios reciben un código de inicio de sesión de un administrador en Pocket ID.`,
-    de_DE: `Die Zustandsprüfung „Primary URL“ wurde entfernt.
+[Full release notes](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
+    es_ES: `Pocket ID actualizado a 3.2.0.
 
-**Create Login Link** bietet eine Liste Ihrer Administratorkonten. Andere Benutzer erhalten einen Anmeldecode von einem Administrator in Pocket ID.`,
-    pl_PL: `Usunięto kontrolę stanu Primary URL.
+- Nuevo: iniciar sesión en una aplicación sin mantener la sesión ya no deja la sesión de Pocket ID abierta
+- Nuevo: SCIM puede sincronizar usuarios sin sus grupos
+- Nuevo: Mis aplicaciones muestra hasta 12 aplicaciones como mosaicos
+- Corrección: el registro de passkeys en Firefox en Windows
+- Corrección: el aviso de actualización solo aparece cuando hay una versión más reciente
 
-**Create Login Link** wyświetla listę kont administratorów. Pozostali użytkownicy otrzymują kod logowania od administratora w Pocket ID.`,
-    fr_FR: `Suppression du contrôle de santé Primary URL.
+[Notas de la versión completas](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
+    de_DE: `Pocket ID auf 3.2.0 aktualisiert.
 
-**Create Login Link** propose la liste de vos comptes administrateurs. Les autres utilisateurs reçoivent un code de connexion d’un administrateur dans Pocket ID.`,
+- Neu: Eine Anmeldung bei einer App ohne „Angemeldet bleiben“ hält Sie nicht mehr bei Pocket ID angemeldet
+- Neu: SCIM kann Benutzer ohne ihre Gruppen synchronisieren
+- Neu: „Meine Apps“ zeigt bis zu 12 Apps als Kacheln
+- Behoben: Passkey-Registrierung in Firefox unter Windows
+- Behoben: Das Update-Banner erscheint nur, wenn eine neuere Version existiert
+
+[Vollständige Versionshinweise](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
+    pl_PL: `Zaktualizowano Pocket ID do 3.2.0.
+
+- Nowość: logowanie do aplikacji bez pozostania zalogowanym nie pozostawia już aktywnej sesji w Pocket ID
+- Nowość: SCIM może synchronizować użytkowników bez ich grup
+- Nowość: „Moje aplikacje” wyświetla do 12 aplikacji jako kafelki
+- Poprawka: rejestracja passkey w Firefoksie na Windows
+- Poprawka: baner aktualizacji pojawia się tylko, gdy istnieje nowsza wersja
+
+[Pełne informacje o wydaniu](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
+    fr_FR: `Pocket ID mis à jour vers 3.2.0.
+
+- Nouveau : se connecter à une application sans rester connecté ne vous laisse plus connecté à Pocket ID
+- Nouveau : SCIM peut synchroniser les utilisateurs sans leurs groupes
+- Nouveau : « Mes applications » affiche jusqu’à 12 applications en tuiles
+- Correction : l’enregistrement des passkeys dans Firefox sous Windows
+- Correction : la bannière de mise à jour n’apparaît que lorsqu’une version plus récente existe
+
+[Notes de version complètes](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
   },
   migrations: {
     up: async ({ effects }) => {},
