@@ -8,6 +8,7 @@ export const seedFiles = sdk.setupOnInit(async (effects, kind) => {
   if (kind === 'install') {
     await storeJson.merge(effects, {
       ENCRYPTION_KEY: getEncryptionKey(),
+      smtp: { selection: 'disabled', value: {} },
     })
     await sdk.action.createOwnTask(effects, createLoginLink, 'important', {
       reason: i18n(

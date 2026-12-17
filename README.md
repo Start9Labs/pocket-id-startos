@@ -55,18 +55,19 @@ All state lives on one volume, which also holds the package's `store.json`. Pock
 
 ## File Models
 
-The package writes no Pocket ID configuration file. It keeps its own settings in `store.json` and passes them to Pocket ID as environment variables on every launch; everything else — OIDC clients, users, groups, SMTP, LDAP, branding — is set in Pocket ID's admin UI and stored in its database.
+The package writes no Pocket ID configuration file. It keeps its own settings in `store.json` and passes them to Pocket ID as environment variables on every launch; everything else — OIDC clients, users, groups, LDAP, branding, and SMTP unless **Configure SMTP** sets it — is set in Pocket ID's admin UI and stored in its database.
 
 `store.json` (JSON, root of `main`):
 
-| Key              | Seeded                             | Rewritten by        | Delivered as     |
-| ---------------- | ---------------------------------- | ------------------- | ---------------- |
-| `APP_URL`        | Empty at install                   | **Set Primary URL** | `APP_URL`        |
-| `ENCRYPTION_KEY` | Random 44-character key at install | Nothing             | `ENCRYPTION_KEY` |
+| Key              | Seeded                             | Rewritten by        | Delivered as                |
+| ---------------- | ---------------------------------- | ------------------- | --------------------------- |
+| `APP_URL`        | Empty at install                   | **Set Primary URL** | `APP_URL`                   |
+| `ENCRYPTION_KEY` | Random 44-character key at install | Nothing             | `ENCRYPTION_KEY`            |
+| `smtp`           | `disabled` at install              | **Configure SMTP**  | `SMTP_*`, unless `disabled` |
 
-Pocket ID reads both variables on every launch, so `store.json` is authoritative. A hand edit to `APP_URL` survives, but if it is not one of the interface's HTTPS domain URLs the **Set Primary URL** task is raised and the service cannot start. Never change `ENCRYPTION_KEY`: it decrypts data already in the database.
+Pocket ID reads these variables on every launch, so `store.json` is authoritative. A hand edit to `APP_URL` survives, but if it is not one of the interface's HTTPS domain URLs the **Set Primary URL** task is raised and the service cannot start. Never change `ENCRYPTION_KEY`: it decrypts data already in the database.
 
-`TRUST_PROXY=true` (StartOS terminates TLS in front of the service) and `ANALYTICS_DISABLED=true` are also set on every launch, not stored.
+`TRUST_PROXY=true` (StartOS terminates TLS in front of the service), `ANALYTICS_DISABLED=true` and `VERSION_CHECK_DISABLED=true` are also set on every launch, not stored.
 
 ---
 
@@ -110,11 +111,15 @@ On every start, the `chown` oneshot gives user `65532`, which Pocket ID runs as,
 
 ## Actions
 
-Two actions: one picks the primary URL, the other is the package's sign-in and recovery path.
+Three actions: one picks the primary URL, one is the package's sign-in and recovery path, and one sets the mail server.
 
 **Set Primary URL** — run at first setup, and again only if the chosen domain has been removed from the interface. It offers only the Web UI interface's HTTPS domains, writes `APP_URL` to `store.json`, and restarts the service if it is running. Re-running it with the same URL is harmless; choosing a different URL invalidates every registered passkey and every client service's issuer configuration, so all users re-enroll and every client's discovery URL must be updated. No output.
 
 **Create Login Link** — run once after the first start to sign in as `admin`, and again whenever an admin has lost every passkey. Its form reads Pocket ID's enabled admins (`username (email)`) from `pocket-id.db` when it opens and preselects a sole admin. On submit it checks that the same account is still an enabled admin and uses a username or email that matches no other account. Other users get a login code from an admin in Pocket ID's admin UI. The action runs upstream's `pocket-id one-time-access-token` in a temporary subcontainer against the live database, and returns the `<APP_URL>/lc/<token>` link, masked, with a QR code. The link signs that admin in once and expires after an hour; each run mints a new one and earlier unused links stay valid until they expire. It never creates an account. Available only while the service is running.
+
+**Configure SMTP** — **Disabled**, **System Credentials** (the StartOS system SMTP server, with an optional custom from address) or **Custom**. System and Custom need a username and password. The package sets `SMTP_ENABLED=true`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_TLS` and `SMTP_SKIP_CERT_VERIFY=false`. Pocket ID locks those fields in its admin UI. `SMTP_FROM` is the bare address; Pocket ID sends under its app name.
+
+Managed SMTP never inherits credentials from Pocket ID's saved settings. If the selected settings become unavailable, the package sets `SMTP_ENABLED=false` without changing the selection. **Disabled** passes no SMTP overrides and leaves SMTP to Pocket ID's admin UI, including relays that do not need authentication. A blank Custom password keeps the saved password only for the same host, port, connection security, and username. The action never sends the saved password in the form. Saving restarts the service if it is running. No output.
 
 ---
 
@@ -155,7 +160,8 @@ The `main` volume is copied wholesale, so a backup contains both SQLite database
 4. **The primary URL is effectively permanent.** Passkeys and client issuer configuration are bound to it.
 5. **No `/setup` wizard.** The package creates the first admin (`admin`, with a placeholder email) on first start; sign in with **Create Login Link**.
 6. **Anonymous analytics are off.** `ANALYTICS_DISABLED=true` stops the instance heartbeat upstream sends by default.
-7. **Plain HTTP callbacks are limited to loopback.** `ALLOW_INSECURE_CALLBACK_URLS` is not exposed.
+7. **No in-app update notice.** `VERSION_CHECK_DISABLED=true` stops Pocket ID from asking GitHub for its latest release; updates come through StartOS.
+8. **Plain HTTP callbacks are limited to loopback.** `ALLOW_INSECURE_CALLBACK_URLS` is not exposed.
 
 ---
 
@@ -178,12 +184,15 @@ startos_managed_env_vars:
   - ENCRYPTION_KEY
   - TRUST_PROXY
   - ANALYTICS_DISABLED
+  - VERSION_CHECK_DISABLED
+  - SMTP_* (when Configure SMTP is not disabled)
 dependencies: none
 interfaces:
   http: { type: ui, port: 1411 }
 actions:
   - set-primary-url
   - create-login-link
+  - manage-smtp
 tasks:
   - { action: set-primary-url, severity: critical }
   - { action: create-login-link, severity: important }

@@ -34,6 +34,12 @@ If someone you've invited loses every passkey, give them a login code from Pocke
 
 If an admin loses every passkey, run the **Create Login Link** action and choose their account. The one-time link it returns signs them in once so they can register a new passkey.
 
+## Sending email
+
+Pocket ID signs everyone in with passkeys and needs no mail server. Set one up with **Configure SMTP** to send login codes, signup invitations, email verification messages, and alerts when someone signs in from a new device. Choose **System Credentials** for the server set in StartOS's system settings, or **Custom** for your own. Both need a username and password. When editing Custom settings, leave the password blank to keep it. Enter a password if you change the host, port, connection security, or username. Turn on the email features themselves in Pocket ID's admin UI.
+
+If you remove the system SMTP server while **System Credentials** is selected, Pocket ID stops sending email until you restore the system settings or choose another mode. Choose **Disabled** to manage SMTP in Pocket ID's admin UI instead, including for a relay that does not require authentication.
+
 ## Connecting a service
 
 For each service that should sign in through Pocket ID:

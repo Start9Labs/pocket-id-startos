@@ -3,7 +3,13 @@ import { storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 import { primaryUrl } from './primaryUrl'
 import { sdk } from './sdk'
-import { chownRecursive, mount, pocketIdUid, uiPort } from './utils'
+import {
+  chownRecursive,
+  mount,
+  pocketIdUid,
+  smtpOverrides,
+  uiPort,
+} from './utils'
 
 export const main = sdk.setupMain(async ({ effects }) => {
   console.info(i18n('Starting Pocket ID!'))
@@ -17,6 +23,17 @@ export const main = sdk.setupMain(async ({ effects }) => {
       i18n(
         'Pocket ID cannot start without a primary URL. Run Set Primary URL, then start the service.',
       ),
+    )
+
+  const { smtp } = store
+  const systemSmtp =
+    smtp.selection === 'system'
+      ? await sdk.getSystemSmtp(effects).const()
+      : null
+  const smtpEnv = smtpOverrides(smtp, systemSmtp)
+  if (!smtpEnv)
+    console.warn(
+      i18n('Pocket ID email is off because managed SMTP is unavailable.'),
     )
 
   const loopback = '127.0.0.1'
@@ -35,6 +52,8 @@ export const main = sdk.setupMain(async ({ effects }) => {
     ENCRYPTION_KEY: store.ENCRYPTION_KEY,
     TRUST_PROXY: 'true',
     ANALYTICS_DISABLED: 'true',
+    VERSION_CHECK_DISABLED: 'true',
+    ...(smtpEnv ?? { SMTP_ENABLED: 'false' }),
   }
 
   return sdk.Daemons.of(effects)
