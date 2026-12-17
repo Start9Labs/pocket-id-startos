@@ -27,7 +27,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
 
   const { smtp } = store
   const systemSmtp =
-    smtp.selection === 'system' ? await sdk.getSystemSmtp(effects).const() : null
+    smtp.selection === 'system'
+      ? await sdk.getSystemSmtp(effects).const()
+      : null
   const smtpEnv = smtpOverrides(smtp, systemSmtp)
   if (!smtpEnv)
     console.warn(

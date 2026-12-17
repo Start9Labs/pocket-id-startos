@@ -119,7 +119,7 @@ Three actions: one picks the primary URL, one is the package's sign-in and recov
 
 **Configure SMTP** — **Disabled**, **System Credentials** (the StartOS system SMTP server, with an optional custom from address) or **Custom**. System and Custom need a username and password. The package sets `SMTP_ENABLED=true`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_TLS` and `SMTP_SKIP_CERT_VERIFY=false`. Pocket ID locks those fields in its admin UI. `SMTP_FROM` is the bare address; Pocket ID sends under its app name.
 
-Managed SMTP never inherits credentials from Pocket ID's saved settings. If the selected settings become unavailable, the package sets `SMTP_ENABLED=false` without changing the selection. **Disabled** passes no SMTP overrides and leaves SMTP to Pocket ID's admin UI, including relays that do not need authentication. The action does not prefill the Custom password. Saving restarts the service if it is running. No output.
+Managed SMTP never inherits credentials from Pocket ID's saved settings. If the selected settings become unavailable, the package sets `SMTP_ENABLED=false` without changing the selection. **Disabled** passes no SMTP overrides and leaves SMTP to Pocket ID's admin UI, including relays that do not need authentication. The action prefills the stored Custom password, like every StartOS SMTP form. Saving restarts the service if it is running. No output.
 
 ---
 

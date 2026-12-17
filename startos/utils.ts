@@ -71,7 +71,9 @@ export function smtpOverrides(
     SMTP_SKIP_CERT_VERIFY: 'false',
   }
   // Pocket ID inherits saved settings for empty overrides.
-  if (Object.values(env).some((value) => !value || value.startsWith('encrypted:')))
+  if (
+    Object.values(env).some((value) => !value || value.startsWith('encrypted:'))
+  )
     return null
   return env
 }

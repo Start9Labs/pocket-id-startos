@@ -12,7 +12,7 @@ export const manageSmtp = sdk.Action.withInput(
   async () => ({
     name: i18n('Configure SMTP'),
     description: i18n(
-      "Send Pocket ID's emails (login codes, invitations, email verification and new sign-in alerts) through the StartOS system SMTP server or your own. Enter the password each time you save Custom settings. Disabled leaves SMTP to Pocket ID's admin UI.",
+      "Send Pocket ID's emails (login codes, invitations, email verification and new sign-in alerts) through the StartOS system SMTP server or your own. Disabled leaves SMTP to Pocket ID's admin UI.",
     ),
     warning: null,
     allowedStatuses: 'any',
@@ -28,15 +28,17 @@ export const manageSmtp = sdk.Action.withInput(
       // Optional action text fields reject empty strings.
       smtp.value.customFrom ||= null
     } else if (smtp?.selection === 'custom') {
-      // A prefilled password can follow an edited SMTP endpoint.
-      smtp.value.provider.value.password = null
+      const credentials = smtp.value.provider.value
+      credentials.password ||= null
     }
     return { smtp: smtpPrefill(smtp) }
   },
 
   async ({ effects, input: { smtp } }) => {
     const systemSmtp =
-      smtp.selection === 'system' ? await sdk.getSystemSmtp(effects).once() : null
+      smtp.selection === 'system'
+        ? await sdk.getSystemSmtp(effects).once()
+        : null
     if (!smtpOverrides(smtp, systemSmtp))
       throw new Error(
         i18n(
