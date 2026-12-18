@@ -361,7 +361,8 @@ export const registerApp = sdk.Action.withInput(
 
   inputSpec,
 
-  async () => null,
+  // A task's values arrive as the prefill; opening with them lets the form build its lists.
+  async ({ prefill }) => prefill ?? null,
 
   async ({ effects, input }) => {
     const api = await pocketId()

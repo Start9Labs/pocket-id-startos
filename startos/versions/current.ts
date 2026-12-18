@@ -1,7 +1,7 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '3.2.0:1',
+  version: '3.2.0:2',
   releaseNotes: {
     en_US: `Updated Pocket ID to 3.2.0.
 
@@ -11,6 +11,7 @@ export const current = VersionInfo.of({
 - New: SCIM can sync users without their groups
 - New: My apps shows up to 12 apps as tiles
 - Fix: passkey registration in Firefox on Windows
+- Fix: a service's Register an App task opens its form
 - Pocket ID's own update notice is off; updates come through StartOS
 
 [Full release notes](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
@@ -22,6 +23,7 @@ export const current = VersionInfo.of({
 - Nuevo: SCIM puede sincronizar usuarios sin sus grupos
 - Nuevo: Mis aplicaciones muestra hasta 12 aplicaciones como mosaicos
 - Corrección: el registro de passkeys en Firefox en Windows
+- Corrección: la tarea Registrar una aplicación de un servicio abre su formulario
 - El aviso de actualización propio de Pocket ID está desactivado; las actualizaciones llegan a través de StartOS
 
 [Notas de la versión completas](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
@@ -33,6 +35,7 @@ export const current = VersionInfo.of({
 - Neu: SCIM kann Benutzer ohne ihre Gruppen synchronisieren
 - Neu: „Meine Apps“ zeigt bis zu 12 Apps als Kacheln
 - Behoben: Passkey-Registrierung in Firefox unter Windows
+- Behoben: Die Aufgabe „App registrieren“ eines Dienstes öffnet ihr Formular
 - Der eigene Update-Hinweis von Pocket ID ist deaktiviert; Updates kommen über StartOS
 
 [Vollständige Versionshinweise](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
@@ -44,6 +47,7 @@ export const current = VersionInfo.of({
 - Nowość: SCIM może synchronizować użytkowników bez ich grup
 - Nowość: „Moje aplikacje” wyświetla do 12 aplikacji jako kafelki
 - Poprawka: rejestracja passkey w Firefoksie na Windows
+- Poprawka: zadanie „Zarejestruj aplikację” usługi otwiera swój formularz
 - Własne powiadomienie Pocket ID o aktualizacji jest wyłączone; aktualizacje przychodzą przez StartOS
 
 [Pełne informacje o wydaniu](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
@@ -55,6 +59,7 @@ export const current = VersionInfo.of({
 - Nouveau : SCIM peut synchroniser les utilisateurs sans leurs groupes
 - Nouveau : « Mes applications » affiche jusqu’à 12 applications en tuiles
 - Correction : l’enregistrement des passkeys dans Firefox sous Windows
+- Correction : la tâche « Enregistrer une application » d’un service ouvre son formulaire
 - La notification de mise à jour propre à Pocket ID est désactivée ; les mises à jour passent par StartOS
 
 [Notes de version complètes](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
