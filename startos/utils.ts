@@ -25,6 +25,14 @@ export function getEncryptionKey() {
   })
 }
 
+/** Pocket ID's admin API key for this package's own actions; never shown. */
+export function getStaticApiKey() {
+  return utils.getDefaultString({
+    charset: 'A-Z,a-z,0-9',
+    len: 44,
+  })
+}
+
 const smtpAddress = z.email({ pattern: z.regexes.rfc5322Email })
 
 type CustomSmtp = Extract<SmtpSelection, { selection: 'custom' }>

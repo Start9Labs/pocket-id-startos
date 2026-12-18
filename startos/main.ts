@@ -14,7 +14,14 @@ import {
 export const main = sdk.setupMain(async ({ effects }) => {
   console.info(i18n('Starting Pocket ID!'))
 
-  const store = await storeJson.read().const(effects)
+  // Registration bookkeeping never restarts Pocket ID.
+  const store = await storeJson
+    .read(({ ENCRYPTION_KEY, STATIC_API_KEY, smtp }) => ({
+      ENCRYPTION_KEY,
+      STATIC_API_KEY,
+      smtp,
+    }))
+    .const(effects)
   if (!store) throw new Error(i18n('store.json not found'))
 
   const appUrl = await primaryUrl.bestUsable(effects).const()
@@ -142,7 +149,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
       ),
       exec: {
         command: sdk.useEntrypoint(),
-        env,
+        env: { ...env, STATIC_API_KEY: store.STATIC_API_KEY },
       },
       ready: {
         display: i18n('Web Interface'),
