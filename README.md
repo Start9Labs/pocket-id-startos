@@ -55,7 +55,7 @@ All state lives on one volume, which also holds the package's `store.json`. Pock
 
 ## File Models
 
-The package writes no Pocket ID configuration file. It keeps its own settings in `store.json` and passes them to Pocket ID as environment variables on every launch; everything else — OIDC clients, users, groups, LDAP, branding, and SMTP unless **Configure SMTP** sets it — is set in Pocket ID's admin UI and stored in its database.
+The package writes no Pocket ID configuration file. It passes its settings from `store.json` as environment variables on every launch. Pocket ID stores OIDC clients, users, groups, LDAP, branding, and its own SMTP settings in its database. **Register an App** and **Unregister an App** manage clients and SCIM providers through Pocket ID's API. Registration can also add groups.
 
 `store.json` (JSON, root of `main`):
 
@@ -63,9 +63,11 @@ The package writes no Pocket ID configuration file. It keeps its own settings in
 | ---------------- | ---------------------------------- | ------------------- | --------------------------- |
 | `APP_URL`        | Empty at install                   | **Set Primary URL** | `APP_URL`                   |
 | `ENCRYPTION_KEY` | Random 44-character key at install | Nothing             | `ENCRYPTION_KEY`            |
+| `STATIC_API_KEY` | Random 44-character key at install, or on the first start of a version that adds it | Nothing | `STATIC_API_KEY` |
 | `smtp`           | `disabled` at install              | **Configure SMTP**  | `SMTP_*`, unless `disabled` |
+| `detachedScim`   | Empty                              | Registration and cleanup actions | Package-only recovery state |
 
-Pocket ID reads these variables on every launch, so `store.json` is authoritative. A hand edit to `APP_URL` survives, but if it is not one of the interface's HTTPS domain URLs the **Set Primary URL** task is raised and the service cannot start. Never change `ENCRYPTION_KEY`: it decrypts data already in the database.
+`detachedScim` keeps a removed provider's preferences until its replacement is saved. It does not store the provider token. Pocket ID reads the environment variables on every launch. A hand edit to `APP_URL` survives, but if it is not one of the interface's HTTPS domain URLs the **Set Primary URL** task is raised and the service cannot start. Never change `ENCRYPTION_KEY`: it decrypts data already in the database. `STATIC_API_KEY` is an admin credential for Pocket ID's API, accepted in the `X-API-Key` header at every address Pocket ID answers on; only **Register an App** and **Unregister an App** use it, from inside the container, and nothing shows it.
 
 `TRUST_PROXY=true` (StartOS terminates TLS in front of the service), `ANALYTICS_DISABLED=true` and `VERSION_CHECK_DISABLED=true` are also set on every launch, not stored.
 
@@ -73,7 +75,7 @@ Pocket ID reads these variables on every launch, so `store.json` is authoritativ
 
 ## Dependencies
 
-None. Services that sign in through Pocket ID are configured as OIDC clients in Pocket ID's admin UI and in their own settings; neither side declares a StartOS dependency.
+Pocket ID declares no dependencies. A service that raises **Register an App** declares Pocket ID as a dependency. Clients configured by hand do not need a StartOS dependency.
 
 ---
 
@@ -111,7 +113,7 @@ On every start, the `chown` oneshot gives user `65532`, which Pocket ID runs as,
 
 ## Actions
 
-Three actions: one picks the primary URL, one is the package's sign-in and recovery path, and one sets the mail server.
+Five actions: one picks the primary URL, one is the package's sign-in and recovery path, one sets the mail server, and two hidden ones register and remove another service's client.
 
 **Set Primary URL** — run at first setup, and again only if the chosen domain has been removed from the interface. It offers only the Web UI interface's HTTPS domains, writes `APP_URL` to `store.json`, and restarts the service if it is running. Re-running it with the same URL is harmless; choosing a different URL invalidates every registered passkey and every client service's issuer configuration, so all users re-enroll and every client's discovery URL must be updated. No output.
 
@@ -120,6 +122,14 @@ Three actions: one picks the primary URL, one is the package's sign-in and recov
 **Configure SMTP** — **Disabled**, **System Credentials** (the StartOS system SMTP server, with an optional custom from address) or **Custom**. System and Custom need a username and password. The package sets `SMTP_ENABLED=true`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_TLS` and `SMTP_SKIP_CERT_VERIFY=false`. Pocket ID locks those fields in its admin UI. `SMTP_FROM` is the bare address; Pocket ID sends under its app name.
 
 Managed SMTP never inherits credentials from Pocket ID's saved settings. If the selected settings become unavailable, the package sets `SMTP_ENABLED=false` without changing the selection. **Disabled** passes no SMTP overrides and leaves SMTP to Pocket ID's admin UI, including relays that do not need authentication. A blank Custom password keeps the saved password only for the same host, port, connection security, and username. The action never sends the saved password in the form. Saving restarts the service if it is running. No output.
+
+**Register an App** (hidden) — another service raises this task with its client ID, registration key, name, sign-in secret, callback and logout URLs, launch URL, PKCE requirement, admitted groups, and optional SCIM endpoint and token. The task fixes its client ID and registration key when the form opens. The action creates a client with an ownership marker in its Pocket ID Notes. An update needs the registration key that matches the marker on that client. It cannot adopt a manually created client, including one created after the original client was deleted. Keep the marker when editing Notes. Settings outside the form, such as the logo, token lifetimes, and claim mappings, are preserved.
+
+A blank sign-in secret removes stored client secrets and makes the client public, which always requires PKCE. A supplied secret replaces the client's secrets, even if the value is unchanged. Missing groups are created; without any specified groups, every user may sign in.
+
+When admission changes, the action detaches an existing SCIM provider before changing access. It attaches the requested provider after saving the new policy, retaining an administrator's pause or users-only setting across retries. A certificate exception is retained only for the same endpoint. If the update stops before reattachment, rerun the task to resume provisioning. Leaving out the endpoint and token removes provisioning. The action reports a paused or incomplete first sync; Pocket ID retries enabled providers on its own schedule. Available only while Pocket ID runs.
+
+**Unregister an App** (hidden) — a dependent runs it directly (`access: 'dependent'`) when it is uninstalled, with its registration key. The client ID comes from the calling service, never from the input. The action deletes an owned client, and Pocket ID cascades deletion to its SCIM provider. A mismatched key is refused. Groups and their members are kept. If Pocket ID is stopped when the dependent is uninstalled, the client stays; the Notes marker identifies it in the admin UI.
 
 ---
 
@@ -131,6 +141,12 @@ The service can be held on one critical task and prompts one important task.
 | --------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | **Set Primary URL**   | critical  | `APP_URL` is empty (fresh install), or is no longer one of the interface's HTTPS domain URLs — re-evaluated whenever the interface's addresses change | Running the action, or re-adding the stored domain to the interface. Returns if it is removed again. |
 | **Create Login Link** | important | Install                                                                                                                                               | Running the action. Does not return.                                                                 |
+
+A dependent registers as client ID `startos-<its package id>` (`appClientId`), unique on the server, and generates and saves a random `registrationKey` in its own private store (`utils.getDefaultString({ charset: '0-9,a-f', len: 64 })`). It reuses the key when updating the client, including when rotating the sign-in secret or switching to a public client.
+
+The dependent passes `registerAppTask(sdk.manifest.id, request)` to `sdk.action.createTask`. The request does not supply a client ID; the helper derives it from the manifest ID for both the form and the one-shot task match. The dependent records the last request it raised rather than raising an unchanged request on every init.
+
+On uninstall (uninit with target `null`), the dependent calls `tryUnregisterApp(effects, registrationKey)` if it has a key. Cleanup failure is logged without aborting uninstall. The dependent clears its saved last-request record even if it keeps its data, so reinstalling can request registration again.
 
 A restore onto a server that lacks the backed-up primary domain raises **Set Primary URL**; re-adding the same domain clears it without running the action and keeps existing passkeys valid.
 
@@ -182,6 +198,7 @@ file_models:
 startos_managed_env_vars:
   - APP_URL
   - ENCRYPTION_KEY
+  - STATIC_API_KEY
   - TRUST_PROXY
   - ANALYTICS_DISABLED
   - VERSION_CHECK_DISABLED
@@ -193,6 +210,8 @@ actions:
   - set-primary-url
   - create-login-link
   - manage-smtp
+  - register-app (hidden)
+  - unregister-app (hidden, dependents only)
 tasks:
   - { action: set-primary-url, severity: critical }
   - { action: create-login-link, severity: important }

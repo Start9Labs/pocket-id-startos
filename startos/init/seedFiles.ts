@@ -2,12 +2,15 @@ import { createLoginLink } from '../actions/createLoginLink'
 import { storeJson } from '../fileModels/store.json'
 import { i18n } from '../i18n'
 import { sdk } from '../sdk'
-import { getEncryptionKey } from '../utils'
+import { getEncryptionKey, getStaticApiKey } from '../utils'
 
 export const seedFiles = sdk.setupOnInit(async (effects, kind) => {
+  const STATIC_API_KEY =
+    (await storeJson.read((s) => s.STATIC_API_KEY).once()) || getStaticApiKey()
   if (kind === 'install') {
     await storeJson.merge(effects, {
       ENCRYPTION_KEY: getEncryptionKey(),
+      STATIC_API_KEY,
       smtp: { selection: 'disabled', value: {} },
     })
     await sdk.action.createOwnTask(effects, createLoginLink, 'important', {
@@ -16,6 +19,6 @@ export const seedFiles = sdk.setupOnInit(async (effects, kind) => {
       ),
     })
   } else {
-    await storeJson.merge(effects, {})
+    await storeJson.merge(effects, { STATIC_API_KEY })
   }
 })

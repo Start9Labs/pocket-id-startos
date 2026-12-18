@@ -42,7 +42,9 @@ If you remove the system SMTP server while **System Credentials** is selected, P
 
 ## Connecting a service
 
-For each service that should sign in through Pocket ID:
+If a service on this server raises a **Register an App** task, check the client ID, callback URLs and admitted groups before running it. Pocket ID can update a client the service previously registered, but does not take over a manually created one. Keep the **StartOS registration** line in the client's Notes to allow future updates. If the form includes a SCIM endpoint, Pocket ID sends it the admitted users and groups. If you uninstall the service while Pocket ID is stopped, the old client stays in Pocket ID. Check the client’s Notes and remove it in the admin UI if it is no longer needed.
+
+For a service that doesn't raise a task:
 
 1. In Pocket ID's admin UI, open **Clients** and add a client. Enter the service's callback URL, found in its own documentation or in Pocket ID's [client examples](https://pocket-id.org/docs/client-examples). Use `https://` for callbacks outside localhost. Optionally restrict the client to a user group.
 2. Copy the client ID and client secret that Pocket ID shows.
