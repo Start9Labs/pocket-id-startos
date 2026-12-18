@@ -1,7 +1,7 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '3.2.0:2',
+  version: '3.2.0:3',
   releaseNotes: {
     en_US: `Updated Pocket ID to 3.2.0.
 
@@ -12,6 +12,7 @@ export const current = VersionInfo.of({
 - New: My apps shows up to 12 apps as tiles
 - Fix: passkey registration in Firefox on Windows
 - Fix: a service's Register an App task opens its form
+- A service's own Pocket ID groups now carry its name, and it can admit existing company-wide groups
 - Pocket ID's own update notice is off; updates come through StartOS
 
 [Full release notes](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
@@ -24,6 +25,7 @@ export const current = VersionInfo.of({
 - Nuevo: Mis aplicaciones muestra hasta 12 aplicaciones como mosaicos
 - Corrección: el registro de passkeys en Firefox en Windows
 - Corrección: la tarea Registrar una aplicación de un servicio abre su formulario
+- Los grupos de Pocket ID propios de un servicio llevan ahora su nombre, y puede admitir grupos existentes de toda la empresa
 - El aviso de actualización propio de Pocket ID está desactivado; las actualizaciones llegan a través de StartOS
 
 [Notas de la versión completas](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
@@ -36,6 +38,7 @@ export const current = VersionInfo.of({
 - Neu: „Meine Apps“ zeigt bis zu 12 Apps als Kacheln
 - Behoben: Passkey-Registrierung in Firefox unter Windows
 - Behoben: Die Aufgabe „App registrieren“ eines Dienstes öffnet ihr Formular
+- Die eigenen Pocket-ID-Gruppen eines Dienstes tragen jetzt seinen Namen, und er kann bestehende unternehmensweite Gruppen zulassen
 - Der eigene Update-Hinweis von Pocket ID ist deaktiviert; Updates kommen über StartOS
 
 [Vollständige Versionshinweise](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
@@ -48,6 +51,7 @@ export const current = VersionInfo.of({
 - Nowość: „Moje aplikacje” wyświetla do 12 aplikacji jako kafelki
 - Poprawka: rejestracja passkey w Firefoksie na Windows
 - Poprawka: zadanie „Zarejestruj aplikację” usługi otwiera swój formularz
+- Własne grupy Pocket ID usługi noszą teraz jej nazwę, a usługa może dopuszczać istniejące grupy całej firmy
 - Własne powiadomienie Pocket ID o aktualizacji jest wyłączone; aktualizacje przychodzą przez StartOS
 
 [Pełne informacje o wydaniu](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
@@ -60,6 +64,7 @@ export const current = VersionInfo.of({
 - Nouveau : « Mes applications » affiche jusqu’à 12 applications en tuiles
 - Correction : l’enregistrement des passkeys dans Firefox sous Windows
 - Correction : la tâche « Enregistrer une application » d’un service ouvre son formulaire
+- Les groupes Pocket ID propres à un service portent désormais son nom, et il peut admettre des groupes existants à l’échelle de l’entreprise
 - La notification de mise à jour propre à Pocket ID est désactivée ; les mises à jour passent par StartOS
 
 [Notes de version complètes](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,

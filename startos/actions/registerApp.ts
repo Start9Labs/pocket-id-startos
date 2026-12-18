@@ -16,17 +16,23 @@ const groupSpec = InputSpec.of({
   name: Value.text({
     name: i18n('Name'),
     description: i18n(
-      'The value the groups claim carries for members of this group.',
+      'The group’s name within the app, in lowercase letters, digits and hyphens. Pocket ID prefixes it with the app’s package ID; the groups claim carries the result.',
     ),
     required: true,
     default: null,
     minLength: 2,
-    maxLength: 255,
+    maxLength: 100,
+    patterns: [
+      {
+        regex: '[a-z0-9]+(?:-[a-z0-9]+)*',
+        description: i18n('Use lowercase letters, digits and hyphens.'),
+      },
+    ],
   }),
   friendlyName: Value.text({
     name: i18n('Display Name'),
     description: i18n(
-      'The name Pocket ID shows, and the group name SCIM sends to the app.',
+      'Shown after the app’s name in Pocket ID; SCIM sends the combined name to the app.',
     ),
     required: true,
     default: null,
@@ -184,10 +190,21 @@ export const inputSpec = InputSpec.of({
       {
         name: i18n('Groups'),
         description: i18n(
-          'Only members of these groups may sign in to the app. Pocket ID creates a group that does not exist yet. Leave empty to let every user sign in.',
+          'The app’s own groups, created if missing. With Shared Groups, only their members may sign in to the app. Leave both empty to let every user sign in.',
         ),
       },
       { spec: groupSpec, displayAs: '{{friendlyName}}', uniqueBy: 'name' },
+    ),
+  ),
+  sharedGroups: Value.list(
+    List.text(
+      {
+        name: i18n('Shared Groups'),
+        description: i18n(
+          'Existing company-wide groups, by name, whose members may also sign in to the app. They are never created or changed here.',
+        ),
+      },
+      {},
     ),
   ),
 })
@@ -318,17 +335,35 @@ async function findGroup(api: PocketId, name: string): Promise<Group | null> {
   }
 }
 
-async function groupIds(api: PocketId, groups: Input['groups']) {
+/** Shared groups must already exist; an app's own are `<package id>--<name>`, shown as `<app name>: <display name>`. */
+async function groupIds(api: PocketId, input: Input) {
+  const packageId = input.clientId.slice(clientIdPrefix.length)
+  const own = input.groups.map((group) => ({
+    // Neither the package ID nor a group name can contain `--`.
+    name: `${packageId}--${group.name}`,
+    friendlyName: `${input.name}: ${group.friendlyName}`.normalize('NFC'),
+  }))
+  const tooLong = own.find((group) => [...group.friendlyName].length > 50)
+  if (tooLong)
+    throw new Error(
+      i18n('The display name ${name} is longer than 50 characters.', {
+        name: tooLong.friendlyName,
+      }),
+    )
   const ids = new Set<string>()
-  for (const group of groups) {
-    const name = group.name.normalize('NFC')
+  for (const shared of input.sharedGroups) {
+    const name = shared.normalize('NFC')
     const existing = await findGroup(api, name)
+    if (!existing)
+      throw new Error(
+        i18n('Create the group ${name} in Pocket ID first.', { name }),
+      )
+    ids.add(existing.id)
+  }
+  for (const group of own) {
+    const existing = await findGroup(api, group.name)
     const resolved =
-      existing ??
-      (await api.save<Group>('POST', '/admin/user-groups', {
-        name,
-        friendlyName: group.friendlyName,
-      }))
+      existing ?? (await api.save<Group>('POST', '/admin/user-groups', group))
     ids.add(resolved.id)
   }
   return [...ids]
@@ -397,7 +432,7 @@ export const registerApp = sdk.Action.withInput(
             clientId: input.clientId,
           }
         : null
-    const allowed = await groupIds(api, input.groups)
+    const allowed = await groupIds(api, input)
     const restricted = allowed.length > 0
     const changeGroups =
       restricted && !equalGroups(current?.allowedUserGroups ?? null, allowed)
