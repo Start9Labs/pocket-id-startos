@@ -30,9 +30,9 @@ const dict = {
   'Managed SMTP needs a valid server, sender address, username and password. To use a relay without authentication, choose Disabled and set it up in Pocket ID.': 26,
   'An http:// or https:// address': 27,
   Name: 28,
-  'The value the groups claim carries for members of this group.': 29,
+  'The group’s name within the app, in lowercase letters, digits and hyphens. Pocket ID prefixes it with the app’s package ID; the groups claim carries the result.': 29,
   'Display Name': 30,
-  'The name Pocket ID shows, and the group name SCIM sends to the app.': 31,
+  'Shown after the app’s name in Pocket ID; SCIM sends the combined name to the app.': 31,
   'Client ID': 32,
   'The ID the app signs in with. Pocket ID creates the client if none has this ID, and updates it otherwise.': 33,
   'Use a StartOS client ID.': 34,
@@ -55,7 +55,7 @@ const dict = {
   'SCIM Token': 51,
   'The bearer token Pocket ID presents to the SCIM endpoint.': 52,
   Groups: 53,
-  'Only members of these groups may sign in to the app. Pocket ID creates a group that does not exist yet. Leave empty to let every user sign in.': 54,
+  'The app’s own groups, created if missing. With Shared Groups, only their members may sign in to the app. Leave both empty to let every user sign in.': 54,
   'Pocket ID refused ${method} ${path}: ${status} ${body}': 55,
   'Register an App': 56,
   'Create or update the Pocket ID client of another service on this server, with the settings that service supplies.': 57,
@@ -73,6 +73,11 @@ const dict = {
   'Unregister an App': 70,
   'Delete the Pocket ID client a service on this server registered, when that service is uninstalled.': 71,
   'Only a service can unregister its own app.': 72,
+  'Use lowercase letters, digits and hyphens.': 73,
+  'Shared Groups': 74,
+  'Existing company-wide groups, by name, whose members may also sign in to the app. They are never created or changed here.': 75,
+  'The display name ${name} is longer than 50 characters.': 76,
+  'Create the group ${name} in Pocket ID first.': 77,
 } as const
 
 /**
