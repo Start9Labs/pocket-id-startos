@@ -1,4 +1,5 @@
 import { type T, z } from '@start9labs/start-sdk'
+import { XMLParser } from 'fast-xml-parser'
 import { createHmac } from 'node:crypto'
 import { storeJson, type ScimPreferences } from '../fileModels/store.json'
 import { i18n } from '../i18n'
@@ -60,6 +61,30 @@ function prefilledIdentity(prefill: unknown) {
 const lockedRegistration = i18n(
   'Keep the value supplied by the requesting service.',
 )
+
+const logoLimitKiB = 64
+const logoParser = new XMLParser({
+  ignorePiTags: true,
+  preserveOrder: true,
+  processEntities: false,
+})
+const logoValidator = z
+  .string()
+  .refine(
+    (logo) => {
+      if (Buffer.byteLength(logo) > logoLimitKiB * 1024) return false
+      try {
+        const roots: { svg?: unknown }[] = logoParser.parse(logo, true)
+        return roots.length === 1 && Array.isArray(roots[0]?.svg)
+      } catch {
+        return false
+      }
+    },
+    i18n('Use SVG markup for the logo, up to ${limit} KiB.', {
+      limit: String(logoLimitKiB),
+    }),
+  )
+  .nullish()
 
 export const inputSpec = InputSpec.of({
   clientId: Value.dynamicText(({ prefill }) => {
@@ -196,6 +221,8 @@ export const inputSpec = InputSpec.of({
       { spec: groupSpec, displayAs: '{{friendlyName}}', uniqueBy: 'name' },
     ),
   ),
+  /** The app's icon as SVG markup. Either saved logo variant takes precedence. */
+  logo: Value.hidden(logoValidator),
   sharedGroups: Value.list(
     List.text(
       {
@@ -223,15 +250,18 @@ export async function pocketId() {
     body?: unknown,
     signal?: AbortSignal,
   ): Promise<Response> => {
+    const payload = body instanceof FormData ? body : JSON.stringify(body)
     const res = await fetch(`http://127.0.0.1:${uiPort}/api${path}`, {
       method,
       redirect: 'error',
       signal,
       headers: {
         'X-API-Key': apiKey,
-        ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+        ...(typeof payload === 'string'
+          ? { 'Content-Type': 'application/json' }
+          : {}),
       },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: payload,
     })
     if (res.ok || (method === 'GET' && res.status === 404)) return res
     throw new Error(
@@ -281,6 +311,8 @@ type Client = {
   allowedUserGroups: Group[] | null
   isGroupRestricted: boolean
   disabled: boolean
+  hasLogo: boolean
+  hasDarkLogo: boolean
 }
 type ScimProvider = ScimPreferences & { id: string }
 
@@ -309,6 +341,24 @@ export async function findRegistration(
       ),
     )
   return { path, current, note }
+}
+
+async function seedClientLogo(
+  api: PocketId,
+  { clientId, registrationKey, logo }: Input,
+) {
+  if (!logo) return
+  // Pocket ID's upload cannot make the check atomic.
+  const { path, current } = await findRegistration(
+    api,
+    clientId,
+    registrationKey,
+  )
+  if (!current || current.hasLogo || current.hasDarkLogo) return
+
+  const form = new FormData()
+  form.append('file', new Blob([logo], { type: 'image/svg+xml' }), 'logo.svg')
+  await api.write('POST', `${path}/logo`, form)
 }
 
 export async function clearDetachedScim(effects: T.Effects, note: string) {
@@ -514,6 +564,7 @@ export const registerApp = sdk.Action.withInput(
       }
     }
     if (detached) await clearDetachedScim(effects, note)
+    await seedClientLogo(api, input)
     if (!provider) return null
 
     const paused = current?.disabled || provider.disabled
@@ -552,7 +603,7 @@ export const appClientId = (packageId: T.PackageId) =>
 /** One-shot registration task options for the dependent's manifest ID. */
 export function registerAppTask(
   packageId: T.PackageId,
-  request: Omit<Input, 'clientId'>,
+  request: Omit<Input, 'clientId' | 'logo'> & Partial<Pick<Input, 'logo'>>,
 ) {
   const clientId = appClientId(packageId)
   return {

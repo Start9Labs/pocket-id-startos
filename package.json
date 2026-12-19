@@ -1,7 +1,8 @@
 {
   "name": "pocket-id-startos",
   "dependencies": {
-    "@start9labs/start-sdk": "5.0.1"
+    "@start9labs/start-sdk": "5.0.1",
+    "fast-xml-parser": "^5.12.1"
   },
   "overrides": {
     "@start9labs/start-sdk": "$@start9labs/start-sdk"

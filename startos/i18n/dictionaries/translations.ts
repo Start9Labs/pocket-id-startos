@@ -79,6 +79,7 @@ export default {
     75: 'Grupos existentes de toda la empresa, por nombre, cuyos miembros también pueden iniciar sesión en la aplicación. Aquí nunca se crean ni se modifican.',
     76: 'El nombre visible ${name} supera los 50 caracteres.',
     77: 'Cree primero el grupo ${name} en Pocket ID.',
+    78: 'Use código SVG para el logotipo, de hasta ${limit} KiB.',
   },
   de_DE: {
     0: 'Starte Pocket ID!',
@@ -158,6 +159,7 @@ export default {
     75: 'Bestehende unternehmensweite Gruppen, nach Namen, deren Mitglieder sich ebenfalls bei der App anmelden dürfen. Sie werden hier nie angelegt oder geändert.',
     76: 'Der Anzeigename ${name} ist länger als 50 Zeichen.',
     77: 'Legen Sie zuerst die Gruppe ${name} in Pocket ID an.',
+    78: 'Verwenden Sie SVG-Code mit höchstens ${limit} KiB für das Logo.',
   },
   pl_PL: {
     0: 'Uruchamianie Pocket ID!',
@@ -237,6 +239,7 @@ export default {
     75: 'Istniejące grupy całej firmy, według nazwy, których członkowie również mogą logować się do aplikacji. Nigdy nie są tu tworzone ani zmieniane.',
     76: 'Nazwa wyświetlana ${name} ma więcej niż 50 znaków.',
     77: 'Najpierw utwórz grupę ${name} w Pocket ID.',
+    78: 'Użyj kodu SVG o rozmiarze do ${limit} KiB dla logo.',
   },
   fr_FR: {
     0: 'Démarrage de Pocket ID !',
@@ -316,5 +319,6 @@ export default {
     75: 'Groupes existants à l’échelle de l’entreprise, par nom, dont les membres peuvent aussi se connecter à l’application. Ils ne sont jamais créés ni modifiés ici.',
     76: 'Le nom affiché ${name} dépasse 50 caractères.',
     77: 'Créez d’abord le groupe ${name} dans Pocket ID.',
+    78: 'Utilisez du code SVG de ${limit} Kio maximum pour le logo.',
   },
 } satisfies Record<string, LangDict>

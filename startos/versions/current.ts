@@ -1,7 +1,7 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '3.2.0:3',
+  version: '3.2.0:4',
   releaseNotes: {
     en_US: `Updated Pocket ID to 3.2.0.
 
@@ -13,6 +13,7 @@ export const current = VersionInfo.of({
 - Fix: passkey registration in Firefox on Windows
 - Fix: a service's Register an App task opens its form
 - A service's own Pocket ID groups now carry its name, and it can admit existing company-wide groups
+- A service that sets up its own sign-in can bring its logo
 - Pocket ID's own update notice is off; updates come through StartOS
 
 [Full release notes](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
@@ -26,6 +27,7 @@ export const current = VersionInfo.of({
 - Corrección: el registro de passkeys en Firefox en Windows
 - Corrección: la tarea Registrar una aplicación de un servicio abre su formulario
 - Los grupos de Pocket ID propios de un servicio llevan ahora su nombre, y puede admitir grupos existentes de toda la empresa
+- Un servicio que configura su propio inicio de sesión puede aportar su logotipo
 - El aviso de actualización propio de Pocket ID está desactivado; las actualizaciones llegan a través de StartOS
 
 [Notas de la versión completas](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
@@ -39,6 +41,7 @@ export const current = VersionInfo.of({
 - Behoben: Passkey-Registrierung in Firefox unter Windows
 - Behoben: Die Aufgabe „App registrieren“ eines Dienstes öffnet ihr Formular
 - Die eigenen Pocket-ID-Gruppen eines Dienstes tragen jetzt seinen Namen, und er kann bestehende unternehmensweite Gruppen zulassen
+- Ein Dienst, der seine Anmeldung selbst einrichtet, kann sein Logo mitbringen
 - Der eigene Update-Hinweis von Pocket ID ist deaktiviert; Updates kommen über StartOS
 
 [Vollständige Versionshinweise](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
@@ -52,6 +55,7 @@ export const current = VersionInfo.of({
 - Poprawka: rejestracja passkey w Firefoksie na Windows
 - Poprawka: zadanie „Zarejestruj aplikację” usługi otwiera swój formularz
 - Własne grupy Pocket ID usługi noszą teraz jej nazwę, a usługa może dopuszczać istniejące grupy całej firmy
+- Usługa, która sama konfiguruje logowanie, może dostarczyć swoje logo
 - Własne powiadomienie Pocket ID o aktualizacji jest wyłączone; aktualizacje przychodzą przez StartOS
 
 [Pełne informacje o wydaniu](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
@@ -65,6 +69,7 @@ export const current = VersionInfo.of({
 - Correction : l’enregistrement des passkeys dans Firefox sous Windows
 - Correction : la tâche « Enregistrer une application » d’un service ouvre son formulaire
 - Les groupes Pocket ID propres à un service portent désormais son nom, et il peut admettre des groupes existants à l’échelle de l’entreprise
+- Un service qui configure sa propre connexion peut fournir son logo
 - La notification de mise à jour propre à Pocket ID est désactivée ; les mises à jour passent par StartOS
 
 [Notes de version complètes](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0)`,
