@@ -78,6 +78,7 @@ const dict = {
   'Existing company-wide groups, by name, whose members may also sign in to the app. They are never created or changed here.': 75,
   'The display name ${name} is longer than 50 characters.': 76,
   'Create the group ${name} in Pocket ID first.': 77,
+  'Use SVG markup for the logo, up to ${limit} KiB.': 78,
 } as const
 
 /**
