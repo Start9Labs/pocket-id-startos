@@ -430,14 +430,14 @@ function equalGroups(current: Group[] | null, wanted: string[]) {
 
 const callbackUrlLimit = 1000
 
-// Pocket ID accepts an unchanged list over the limit.
-function checkCallbackUrls(urls: string[], saved?: string[] | null) {
+// Undefined for an unchanged list over the limit: Pocket ID refuses it if the saved list has since changed.
+function callbackUrlsForWrite(urls: string[], saved?: string[] | null) {
+  if (urls.length <= callbackUrlLimit) return urls
   if (
-    urls.length <= callbackUrlLimit ||
-    (urls.length === saved?.length &&
-      urls.every((url, index) => url === saved[index]))
+    urls.length === saved?.length &&
+    urls.every((url, index) => url === saved[index])
   )
-    return
+    return undefined
   throw new Error(
     i18n(
       'A new or edited callback URL list can have at most ${limit} entries.',
@@ -480,8 +480,14 @@ export const registerApp = sdk.Action.withInput(
       input.clientId,
       input.registrationKey,
     )
-    checkCallbackUrls(input.callbackUrls, current?.callbackURLs)
-    checkCallbackUrls(input.logoutCallbackUrls, current?.logoutCallbackURLs)
+    const callbackURLs = callbackUrlsForWrite(
+      input.callbackUrls,
+      current?.callbackURLs,
+    )
+    const logoutCallbackURLs = callbackUrlsForWrite(
+      input.logoutCallbackUrls,
+      current?.logoutCallbackURLs,
+    )
     const secretsPath = `${path}/secrets`
     if (current && input.secret) {
       const secrets = await api.get<Secret[]>(secretsPath)
@@ -530,8 +536,8 @@ export const registerApp = sdk.Action.withInput(
 
     const client = {
       name: input.name,
-      callbackURLs: input.callbackUrls,
-      logoutCallbackURLs: input.logoutCallbackUrls,
+      callbackURLs,
+      logoutCallbackURLs,
       backchannelLogoutURL: input.backchannelLogoutUrl ?? '',
       launchURL: input.launchUrl ?? null,
       isPublic,
