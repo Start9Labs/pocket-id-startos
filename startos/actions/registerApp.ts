@@ -308,6 +308,8 @@ type Secret = { id: string }
 type Client = {
   clientType: string
   notes: string
+  callbackURLs: string[] | null
+  logoutCallbackURLs: string[] | null
   allowedUserGroups: Group[] | null
   isGroupRestricted: boolean
   disabled: boolean
@@ -426,6 +428,24 @@ function equalGroups(current: Group[] | null, wanted: string[]) {
   )
 }
 
+const callbackUrlLimit = 1000
+
+// Undefined for an unchanged list over the limit: Pocket ID refuses it if the saved list has since changed.
+function callbackUrlsForWrite(urls: string[], saved?: string[] | null) {
+  if (urls.length <= callbackUrlLimit) return urls
+  if (
+    urls.length === saved?.length &&
+    urls.every((url, index) => url === saved[index])
+  )
+    return undefined
+  throw new Error(
+    i18n(
+      'A new or edited callback URL list can have at most ${limit} entries.',
+      { limit: String(callbackUrlLimit) },
+    ),
+  )
+}
+
 const scimPath = '/admin/scim/service-provider'
 const secretLimit = 20
 
@@ -459,6 +479,14 @@ export const registerApp = sdk.Action.withInput(
       api,
       input.clientId,
       input.registrationKey,
+    )
+    const callbackURLs = callbackUrlsForWrite(
+      input.callbackUrls,
+      current?.callbackURLs,
+    )
+    const logoutCallbackURLs = callbackUrlsForWrite(
+      input.logoutCallbackUrls,
+      current?.logoutCallbackURLs,
     )
     const secretsPath = `${path}/secrets`
     if (current && input.secret) {
@@ -508,8 +536,8 @@ export const registerApp = sdk.Action.withInput(
 
     const client = {
       name: input.name,
-      callbackURLs: input.callbackUrls,
-      logoutCallbackURLs: input.logoutCallbackUrls,
+      callbackURLs,
+      logoutCallbackURLs,
       backchannelLogoutURL: input.backchannelLogoutUrl ?? '',
       launchURL: input.launchUrl ?? null,
       isPublic,

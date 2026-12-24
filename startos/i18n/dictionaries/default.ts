@@ -79,6 +79,7 @@ const dict = {
   'The display name ${name} is longer than 50 characters.': 76,
   'Create the group ${name} in Pocket ID first.': 77,
   'Use SVG markup for the logo, up to ${limit} KiB.': 78,
+  'A new or edited callback URL list can have at most ${limit} entries.': 79,
 } as const
 
 /**

@@ -80,6 +80,7 @@ export default {
     76: 'El nombre visible ${name} supera los 50 caracteres.',
     77: 'Cree primero el grupo ${name} en Pocket ID.',
     78: 'Use código SVG para el logotipo, de hasta ${limit} KiB.',
+    79: 'Una lista nueva o modificada de URLs de retorno admite hasta ${limit} entradas.',
   },
   de_DE: {
     0: 'Starte Pocket ID!',
@@ -160,6 +161,7 @@ export default {
     76: 'Der Anzeigename ${name} ist länger als 50 Zeichen.',
     77: 'Legen Sie zuerst die Gruppe ${name} in Pocket ID an.',
     78: 'Verwenden Sie SVG-Code mit höchstens ${limit} KiB für das Logo.',
+    79: 'Eine neue oder bearbeitete Liste von Callback-URLs darf höchstens ${limit} Einträge enthalten.',
   },
   pl_PL: {
     0: 'Uruchamianie Pocket ID!',
@@ -240,6 +242,7 @@ export default {
     76: 'Nazwa wyświetlana ${name} ma więcej niż 50 znaków.',
     77: 'Najpierw utwórz grupę ${name} w Pocket ID.',
     78: 'Użyj kodu SVG o rozmiarze do ${limit} KiB dla logo.',
+    79: 'Nowa lub zmieniona lista adresów URL wywołania zwrotnego może zawierać najwyżej ${limit} pozycji.',
   },
   fr_FR: {
     0: 'Démarrage de Pocket ID !',
@@ -320,5 +323,6 @@ export default {
     76: 'Le nom affiché ${name} dépasse 50 caractères.',
     77: 'Créez d’abord le groupe ${name} dans Pocket ID.',
     78: 'Utilisez du code SVG de ${limit} Kio maximum pour le logo.',
+    79: 'Une liste d’URL de rappel nouvelle ou modifiée peut contenir au maximum ${limit} entrées.',
   },
 } satisfies Record<string, LangDict>
