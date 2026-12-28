@@ -24,7 +24,7 @@ Once it is set, **Open UI** opens Pocket ID at that domain. Passkeys are bound t
 2. Run the **Set Primary URL** task and choose that domain.
 3. Start the service. On its first start, Pocket ID creates one account, with the username `admin`. It has no passkey yet.
 4. Run the **Create Login Link** task with the `admin` account selected. Open the link it shows within an hour, in a browser on a device that supports passkeys; it signs you in to that account, and Pocket ID asks you to register a passkey.
-5. In Pocket ID, open **My account** and change the username and the placeholder email (`admin@` followed by your domain) to your own. Do this before you connect any services: some match accounts by username or email. Then mark your address verified; see [Verifying email addresses](#verifying-email-addresses).
+5. In Pocket ID, open **My account** and change the username and the placeholder email (`admin@` followed by your domain) to your own. Do this before you connect any services: some match accounts by username or email. If a service matches accounts by verified email, see [Verifying email addresses](#verifying-email-addresses) before signing in.
 6. Create your shared groups and add your people, as described below. Then connect your services.
 
 If you remove the primary URL's domain, Pocket ID can't start until you either add it back or run **Set Primary URL** and choose a new one.
@@ -52,15 +52,15 @@ Either create each account yourself or send a link:
 
 Then open each new user:
 
-1. Check the email address is theirs and mark it verified, as described next.
+1. Check that the email address is theirs. If a service matches accounts by verified email, follow the next section before they sign in.
 2. Add them to groups: **Admins** or **Staff** if they apply, and the group for their role in each service they need.
 
 ## Verifying email addresses
 
 Some services use a verified address to match people to accounts they already have there. If the address isn't verified, the service may give the person a second account. Addresses start unverified. Do this before someone signs in to a service they already use:
 
-- **With email set up** (see [Sending email](#sending-email)): under **Configuration**, open **Email**, set **Email verification** to **Optional** and save. You can then open anyone under **Users**, tick **Email address is verified** and save.
-- **Without email:** the tick box isn't shown. Under **Configuration**, open **Email**, turn on **Treat new addresses as verified** and save. It covers only addresses entered from then on, so for an existing account, the person changes their email under **My account** to another address and back. Then turn the setting off again. While it is on, anyone can enter someone else's address and have it count as verified, which could let them into that person's account in another service.
+- **With email set up** (see [Sending email](#sending-email)): under **Configuration → Email**, if **Email verification** is disabled, set it to **Optional** and save. Leave it as is if verification is already on. Once you've confirmed that the address belongs to the person, open their account under **Users**, tick **Email address is verified** and save.
+- **Without email:** the tick box isn't shown. Leave **Treat new addresses as verified** off; it trusts new addresses for everyone without checking who owns them. If a service needs a verified address to match an existing account, set up email first or follow that service's instructions for linking an existing account, if it supports manual linking.
 
 ## Removing people
 
