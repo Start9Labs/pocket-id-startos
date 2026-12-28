@@ -24,9 +24,42 @@ Once it is set, **Open UI** opens Pocket ID at that domain. Passkeys are bound t
 2. Run the **Set Primary URL** task and choose that domain.
 3. Start the service. On its first start, Pocket ID creates one account, with the username `admin`. It has no passkey yet.
 4. Run the **Create Login Link** task with the `admin` account selected. Open the link it shows within an hour, in a browser on a device that supports passkeys; it signs you in to that account, and Pocket ID asks you to register a passkey.
-5. In Pocket ID, open **My account** and change the username and the placeholder email (`admin@` followed by your domain) to your own. Do this before you connect any services: some match accounts by username or email.
+5. In Pocket ID, open **My account** and change the username and the placeholder email (`admin@` followed by your domain) to your own. Do this before you connect any services: some match accounts by username or email. Then open your account under **Users**, tick **Email address is verified** and save. Without it, a service you already use may give you a second account instead of signing you in to the one you have.
+6. Create your shared groups and add your people, as described below. Then connect your services.
 
 If you remove the primary URL's domain, Pocket ID can't start until you either add it back or run **Set Primary URL** and choose a new one.
+
+## Creating groups
+
+Groups decide who can sign in to each service, and often what they can do there. There are two kinds:
+
+- **Shared groups** are yours, and several services can use them. Create them under **Groups** with **Add group**. Services on this server that connect themselves look for these by **Name**, so enter it exactly:
+  - Friendly name **Admins**, name `admins`: people who should be an admin of every service that uses the group.
+  - Friendly name **Staff**, name `staff`: everyone on your team.
+
+  Create **Admins** before you connect your first service. Create **Staff** when a service asks for it.
+
+- **A service's own groups** are created for you when it connects, one for each role, such as **Start9 Ops: Books controller**.
+
+Don't change a group's **Name** once a service uses it. Being in **Admins** doesn't make someone an admin of Pocket ID itself: that is the **Admin privileges** setting on their account. Give it to as few people as you can, since a Pocket ID admin can sign in as anyone.
+
+## Adding people
+
+Either create each account yourself or send a link:
+
+- **Create the account.** Under **Users**, choose **Add user**. Then open the new user, choose **Login code**, and send them the code. They sign in with it once and add a passkey.
+- **Send a signup link.** Under **Configuration**, open **Sign-up**, choose **People with a signup token** and save. Then, under **Users**, open **Signup tokens** and create one, with the groups its users join. Anyone with the link can create an account until it expires or is used up, so keep the usage limit low.
+
+Then open each new user:
+
+1. Check the email address is theirs, tick **Email address is verified** and save. Services use a verified address to match people to accounts they already have.
+2. Add them to groups: **Admins** or **Staff** if they apply, and the group for their role in each service they need.
+
+## Removing people
+
+When someone leaves, open them under **Users** and choose **Disable user** from the menu. They can no longer sign in to Pocket ID or, through it, to any service. To end their access to one service only, remove them from the groups that service allows.
+
+A service may keep them signed in until their session there ends, and Pocket ID can't block a separate password they have in a service. For anything sensitive, check their account in the service too.
 
 ## Getting back in
 
@@ -42,10 +75,21 @@ If you remove the system SMTP server while **System Credentials** is selected, P
 
 ## Connecting a service
 
-If a service on this server raises a **Register an App** task, check the client ID, callback URLs and groups before running it. The service's own groups are created with its name in front, such as **Start9 Ops: Books controller**. Shared groups, such as company-wide **staff** or **admins**, are only admitted: create them under **Groups** first, or the registration stops and names the one missing. Pocket ID can update a client the service previously registered, but does not take over a manually created one. Keep the **StartOS registration** line in the client's Notes to allow future updates. The service can supply its logo for an app that has no light or dark logo in Pocket ID. If the form includes a SCIM endpoint, Pocket ID sends it the admitted users and groups. If you uninstall the service while Pocket ID is stopped, the old client stays in Pocket ID. Check the client’s Notes and remove it in the admin UI if it is no longer needed.
+Some services on this server connect themselves. Turn on sign-in with Pocket ID in the service, and it raises a **Register an App** task here with everything filled in:
+
+1. Create any shared group the service uses, such as **Admins**. If one is missing, the task stops and names it.
+2. Open the task, check the client ID, callback URLs and groups, and run it.
+3. Put people in the service's groups. Only members of the groups it lists can sign in; if it lists none, everyone can.
+
+The task comes back when something Pocket ID needs to know changes, such as the service's address. Run it again then.
+
+- Keep the **StartOS registration** line in the client's Notes, or the service can't update its client. It also can't take over a client you created by hand.
+- If the form includes a SCIM endpoint, Pocket ID sends the service the users and groups you allowed.
+- To change the service's logo, set it on the client in Pocket ID. A service only supplies its own while the client has none.
+- Uninstalling the service removes its client, but not its groups. If Pocket ID was stopped at the time, the client stays too: delete it under **Clients**.
 
 For a service that doesn't raise a task:
 
-1. In Pocket ID's admin UI, open **Clients** and add a client. Enter the service's callback URL, found in its own documentation or in Pocket ID's [client examples](https://pocket-id.org/docs/client-examples). Use `https://` for callbacks outside localhost. Optionally restrict the client to a user group.
+1. In Pocket ID's admin UI, open **Clients** and add a client. Enter the service's callback URL, found in its own documentation or in Pocket ID's [client examples](https://pocket-id.org/docs/client-examples). Use `https://` for callbacks outside localhost. To limit who can sign in, allow only selected groups under **Who can sign in**.
 2. Copy the client ID and client secret that Pocket ID shows.
 3. In the service's own settings, enter the client ID, the client secret, and the discovery URL: your primary URL followed by `/.well-known/openid-configuration`.
