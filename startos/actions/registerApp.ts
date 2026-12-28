@@ -430,16 +430,17 @@ function equalGroups(current: Group[] | null, wanted: string[]) {
 
 const callbackUrlLimit = 1000
 
-// Undefined for an unchanged list over the limit: Pocket ID refuses it if the saved list has since changed.
+// Unchanged oversized lists stay out of the PATCH even when deduplication would fit.
 function callbackUrlsForWrite(urls: string[], saved?: string[] | null) {
-  // Pocket ID refuses a list with duplicates.
-  const unique = [...new Set(urls)]
-  if (unique.length <= callbackUrlLimit) return unique
   if (
+    urls.length > callbackUrlLimit &&
     urls.length === saved?.length &&
     urls.every((url, index) => url === saved[index])
   )
     return undefined
+  // Pocket ID refuses a list with duplicates.
+  const unique = [...new Set(urls)]
+  if (unique.length <= callbackUrlLimit) return unique
   throw new Error(
     i18n(
       'A new or edited callback URL list can have at most ${limit} entries.',
