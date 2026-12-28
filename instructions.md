@@ -57,7 +57,9 @@ Then open each new user:
 
 ## Removing people
 
-When someone leaves, open them under **Users** and choose **Disable user** from the menu. They can no longer sign in to Pocket ID or, through it, to any service. To end their access to one service only, remove them from the groups that service allows.
+When someone leaves, open them under **Users** and choose **Disable user** from the menu. They can no longer sign in to Pocket ID or start a new sign-in to a service through it.
+
+To block new sign-ins to just one service, check **Who can sign in** on its client in Pocket ID. If the client relies on groups, make sure the person no longer belongs to any group it allows. If everyone can sign in, removing group memberships won't help: restrict sign-in to groups that exclude them, or block their account in the service itself.
 
 A service may keep them signed in until their session there ends, and Pocket ID can't block a separate password they have in a service. For anything sensitive, check their account in the service too.
 
@@ -84,9 +86,9 @@ Some services on this server connect themselves. Turn on sign-in with Pocket ID 
 The task comes back when something Pocket ID needs to know changes, such as the service's address. Run it again then.
 
 - Keep the **StartOS registration** line in the client's Notes, or the service can't update its client. It also can't take over a client you created by hand.
-- If the form includes a SCIM endpoint, Pocket ID sends the service the users and groups you allowed.
+- If the form includes a SCIM endpoint, Pocket ID sets up user and group provisioning for the service. The task tells you if the first sync is paused or incomplete.
 - To change the service's logo, set it on the client in Pocket ID. A service only supplies its own while the client has none.
-- Uninstalling the service removes its client, but not its groups. If Pocket ID was stopped at the time, the client stays too: delete it under **Clients**.
+- Uninstalling the service attempts to remove its client, but leaves its groups. If cleanup fails, for example because Pocket ID was stopped, remove the unused client under **Clients**.
 
 For a service that doesn't raise a task:
 
