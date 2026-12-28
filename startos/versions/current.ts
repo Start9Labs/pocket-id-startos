@@ -1,63 +1,78 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '3.4.0:0',
+  version: '3.5.0:0',
   releaseNotes: {
-    en_US: `Updated Pocket ID to 3.4.0.
+    en_US: `Updated Pocket ID to 3.5.0.
 
-**Check after updating:** a callback or logout callback URL without a path, such as \`https://app.example.com\`, now matches only the site root, not other paths. If an app can no longer sign in, open it under **Clients** in Pocket ID and enter its full callback URL.
+**Check after updating:** in a callback or logout callback URL with a \`*\` wildcard, letters, digits and underscores right after the \`*\` now have to match. For example, \`https://app.example.com/*callback\` no longer accepts \`https://app.example.com/other\`. If an app can no longer sign in or out, open it under **Clients** in Pocket ID and correct its URLs.
 
-- Codes requested from the sign-in page are emailed only to confirmed addresses. This applies to new signups and changes users make to their own email address
-- An admin who signs in with an emailed code requested from the sign-in page can no longer add a passkey. An admin who has lost every passkey uses **Create Login Link**
-- Each user can have at most 20 passkeys
-- Fix: the external network filter in the audit log shows its entries
-- Security: many fixes against requests that could exhaust memory, storage or CPU
+- New: apps can revoke their own tokens
+- Signing out of an app that doesn't ask for a return address now ends on Pocket ID's signed-out page
+- Signing a user out everywhere also cancels their unused login codes and signs them out of apps it used to miss
+- HEIC photos can no longer be uploaded as images
+- Fix: a client with duplicate callback URLs opens again in the admin UI. New duplicates are refused
+- Fix: after a crash, Pocket ID waits for the old instance to expire instead of exiting repeatedly
+- Security: a malicious website could use a double-click to make a signed-in user approve a sign-in or change a setting. Many smaller security fixes are included
+- Faster pages and sign-ins on servers with many users
 
-[Full release notes](https://github.com/pocket-id/pocket-id/releases/tag/v3.4.0)`,
-    es_ES: `Pocket ID actualizado a 3.4.0.
+[Full release notes](https://github.com/pocket-id/pocket-id/releases/tag/v3.5.0)`,
+    es_ES: `Pocket ID actualizado a 3.5.0.
 
-**Compruebe tras actualizar:** una URL de retorno o de retorno de cierre de sesión sin ruta, como \`https://app.example.com\`, ahora solo coincide con la raíz del sitio, no con otras rutas. Si una aplicación ya no puede iniciar sesión, ábrala en **Clients** en Pocket ID e introduzca su URL de retorno completa.
+**Compruebe tras actualizar:** en una URL de retorno o de retorno de cierre de sesión con un comodín \`*\`, las letras, los dígitos y los guiones bajos que siguen al \`*\` ahora deben coincidir. Por ejemplo, \`https://app.example.com/*callback\` ya no acepta \`https://app.example.com/other\`. Si una aplicación ya no puede iniciar o cerrar sesión, ábrala en **Clients** en Pocket ID y corrija sus URL.
 
-- Los códigos solicitados desde la página de inicio de sesión solo se envían por correo a direcciones confirmadas. Esto se aplica a los nuevos registros y a los cambios que hagan los usuarios en su propia dirección de correo
-- Un administrador que solicita un código desde la página de inicio de sesión y lo usa para acceder ya no puede añadir una passkey. Un administrador que ha perdido todas sus passkeys usa **Crear enlace de acceso**
-- Cada usuario puede tener como máximo 20 passkeys
-- Corrección: el filtro de red externa del registro de auditoría muestra sus entradas
-- Seguridad: numerosas correcciones frente a solicitudes que podían agotar la memoria, el almacenamiento o la CPU
+- Nuevo: las aplicaciones pueden revocar sus propios tokens
+- Al cerrar sesión en una aplicación que no indica una dirección de retorno, ahora se termina en la página de sesión cerrada de Pocket ID
+- Cerrar la sesión de un usuario en todas partes también anula sus códigos de acceso sin usar y cierra su sesión en aplicaciones que antes quedaban abiertas
+- Ya no se pueden subir fotos HEIC como imágenes
+- Corrección: un cliente con URL de retorno duplicadas vuelve a abrirse en la interfaz de administración. Los nuevos duplicados se rechazan
+- Corrección: tras un fallo, Pocket ID espera a que caduque la instancia anterior en lugar de cerrarse repetidamente
+- Seguridad: un sitio web malicioso podía aprovechar un doble clic para que un usuario con sesión iniciada aprobara un acceso o cambiara un ajuste. Se incluyen muchas correcciones de seguridad menores
+- Páginas e inicios de sesión más rápidos en servidores con muchos usuarios
 
-[Notas de la versión completas](https://github.com/pocket-id/pocket-id/releases/tag/v3.4.0)`,
-    de_DE: `Pocket ID auf 3.4.0 aktualisiert.
+[Notas de la versión completas](https://github.com/pocket-id/pocket-id/releases/tag/v3.5.0)`,
+    de_DE: `Pocket ID auf 3.5.0 aktualisiert.
 
-**Nach dem Update prüfen:** Eine Callback- oder Logout-Callback-URL ohne Pfad, etwa \`https://app.example.com\`, stimmt jetzt nur noch mit dem Wurzelpfad der Website überein, nicht mit anderen Pfaden. Wenn die Anmeldung bei einer App nicht mehr funktioniert, öffnen Sie sie in Pocket ID unter **Clients** und tragen Sie ihre vollständige Callback-URL ein.
+**Nach dem Update prüfen:** In einer Callback- oder Logout-Callback-URL mit dem Platzhalter \`*\` müssen Buchstaben, Ziffern und Unterstriche direkt nach dem \`*\` jetzt übereinstimmen. Zum Beispiel akzeptiert \`https://app.example.com/*callback\` nicht mehr \`https://app.example.com/other\`. Wenn die An- oder Abmeldung bei einer App nicht mehr funktioniert, öffnen Sie sie in Pocket ID unter **Clients** und korrigieren Sie ihre URLs.
 
-- Auf der Anmeldeseite angeforderte Codes werden nur an bestätigte E-Mail-Adressen gesendet. Das gilt für neue Registrierungen und Änderungen an der eigenen E-Mail-Adresse
-- Ein Administrator, der sich mit einem auf der Anmeldeseite angeforderten E-Mail-Code anmeldet, kann keinen Passkey mehr hinzufügen. Ein Administrator, der alle Passkeys verloren hat, verwendet **Anmeldelink erstellen**
-- Jeder Benutzer kann höchstens 20 Passkeys haben
-- Behoben: Der Filter für externe Netzwerke im Audit-Log zeigt seine Einträge an
-- Sicherheit: Zahlreiche Korrekturen gegen Anfragen, die Arbeitsspeicher, Speicherplatz oder CPU erschöpfen konnten
+- Neu: Apps können ihre eigenen Tokens widerrufen
+- Die Abmeldung von einer App, die keine Rücksprungadresse angibt, endet jetzt auf der Abmeldeseite von Pocket ID
+- Wird ein Benutzer überall abgemeldet, verfallen auch seine unbenutzten Anmeldecodes, und er wird von Apps abgemeldet, die zuvor ausgelassen wurden
+- HEIC-Fotos können nicht mehr als Bilder hochgeladen werden
+- Behoben: Ein Client mit doppelten Callback-URLs lässt sich in der Admin-Oberfläche wieder öffnen. Neue Duplikate werden abgelehnt
+- Behoben: Nach einem Absturz wartet Pocket ID, bis die alte Instanz abgelaufen ist, statt sich wiederholt zu beenden
+- Sicherheit: Eine bösartige Website konnte einen angemeldeten Benutzer per Doppelklick dazu bringen, eine Anmeldung zu genehmigen oder eine Einstellung zu ändern. Viele kleinere Sicherheitskorrekturen sind enthalten
+- Schnellere Seiten und Anmeldungen auf Servern mit vielen Benutzern
 
-[Vollständige Versionshinweise](https://github.com/pocket-id/pocket-id/releases/tag/v3.4.0)`,
-    pl_PL: `Zaktualizowano Pocket ID do 3.4.0.
+[Vollständige Versionshinweise](https://github.com/pocket-id/pocket-id/releases/tag/v3.5.0)`,
+    pl_PL: `Zaktualizowano Pocket ID do 3.5.0.
 
-**Sprawdź po aktualizacji:** adres URL wywołania zwrotnego lub wylogowania bez ścieżki, na przykład \`https://app.example.com\`, pasuje teraz tylko do głównej ścieżki witryny, a nie do innych ścieżek. Jeśli logowanie do aplikacji przestało działać, otwórz ją w sekcji **Clients** w Pocket ID i wpisz jej pełny adres URL wywołania zwrotnego.
+**Sprawdź po aktualizacji:** w adresie URL wywołania zwrotnego lub wylogowania z symbolem wieloznacznym \`*\` litery, cyfry i podkreślenia tuż po \`*\` muszą teraz się zgadzać. Na przykład \`https://app.example.com/*callback\` nie akceptuje już \`https://app.example.com/other\`. Jeśli logowanie do aplikacji lub wylogowanie z niej przestało działać, otwórz ją w sekcji **Clients** w Pocket ID i popraw jej adresy URL.
 
-- Kody, o które użytkownik poprosi na stronie logowania, są wysyłane tylko na potwierdzone adresy e-mail. Dotyczy to nowych rejestracji i zmian własnego adresu e-mail
-- Administrator, który zaloguje się kodem, o który poprosił na stronie logowania, nie może już dodać klucza passkey. Administrator, który utracił wszystkie klucze passkey, używa akcji **Utwórz link logowania**
-- Każdy użytkownik może mieć najwyżej 20 kluczy passkey
-- Poprawka: filtr sieci zewnętrznej w dzienniku audytu pokazuje swoje wpisy
-- Bezpieczeństwo: wiele poprawek chroniących przed żądaniami, które mogły wyczerpać pamięć, miejsce na dane lub procesor
+- Nowość: aplikacje mogą unieważniać własne tokeny
+- Wylogowanie z aplikacji, która nie podaje adresu powrotu, kończy się teraz na stronie wylogowania Pocket ID
+- Wylogowanie użytkownika ze wszystkich miejsc unieważnia też jego niewykorzystane kody logowania i wylogowuje go z aplikacji, które wcześniej były pomijane
+- Zdjęć HEIC nie można już przesyłać jako obrazów
+- Poprawka: klient ze zduplikowanymi adresami URL wywołania zwrotnego znów otwiera się w panelu administratora. Nowe duplikaty są odrzucane
+- Poprawka: po awarii Pocket ID czeka na wygaśnięcie poprzedniej instancji, zamiast wielokrotnie kończyć działanie
+- Bezpieczeństwo: złośliwa strona mogła za pomocą podwójnego kliknięcia nakłonić zalogowanego użytkownika do zatwierdzenia logowania lub zmiany ustawienia. Zawiera też wiele mniejszych poprawek bezpieczeństwa
+- Szybsze strony i logowanie na serwerach z wieloma użytkownikami
 
-[Pełne informacje o wydaniu](https://github.com/pocket-id/pocket-id/releases/tag/v3.4.0)`,
-    fr_FR: `Pocket ID mis à jour vers 3.4.0.
+[Pełne informacje o wydaniu](https://github.com/pocket-id/pocket-id/releases/tag/v3.5.0)`,
+    fr_FR: `Pocket ID mis à jour vers 3.5.0.
 
-**À vérifier après la mise à jour :** une URL de rappel ou de rappel de déconnexion sans chemin, comme \`https://app.example.com\`, ne correspond plus qu’à la racine du site, et non aux autres chemins. Si la connexion à une application ne fonctionne plus, ouvrez-la sous **Clients** dans Pocket ID et saisissez son URL de rappel complète.
+**À vérifier après la mise à jour :** dans une URL de rappel ou de rappel de déconnexion contenant un caractère générique \`*\`, les lettres, chiffres et tirets bas placés juste après le \`*\` doivent désormais correspondre. Par exemple, \`https://app.example.com/*callback\` n’accepte plus \`https://app.example.com/other\`. Si la connexion à une application ou sa déconnexion ne fonctionne plus, ouvrez-la sous **Clients** dans Pocket ID et corrigez ses URL.
 
-- Les codes demandés depuis la page de connexion ne sont envoyés par e-mail qu’aux adresses confirmées. Cela concerne les nouvelles inscriptions et les utilisateurs qui modifient leur propre adresse e-mail
-- Un administrateur qui se connecte avec un code reçu par e-mail après l’avoir demandé depuis la page de connexion ne peut plus ajouter de passkey. Un administrateur qui a perdu toutes ses passkeys utilise **Créer un lien de connexion**
-- Chaque utilisateur peut avoir au maximum 20 passkeys
-- Correction : le filtre de réseau externe du journal d’audit affiche ses entrées
-- Sécurité : nombreuses corrections contre des requêtes pouvant épuiser la mémoire, le stockage ou le processeur
+- Nouveau : les applications peuvent révoquer leurs propres jetons
+- La déconnexion d’une application qui n’indique pas d’adresse de retour se termine désormais sur la page de déconnexion de Pocket ID
+- Déconnecter un utilisateur partout annule aussi ses codes de connexion inutilisés et le déconnecte d’applications auparavant oubliées
+- Les photos HEIC ne peuvent plus être envoyées comme images
+- Correction : un client avec des URL de rappel en double s’ouvre de nouveau dans l’interface d’administration. Les nouveaux doublons sont refusés
+- Correction : après un plantage, Pocket ID attend l’expiration de l’ancienne instance au lieu de s’arrêter à répétition
+- Sécurité : un site malveillant pouvait exploiter un double-clic pour amener un utilisateur connecté à approuver une connexion ou à modifier un réglage. De nombreuses corrections de sécurité mineures sont incluses
+- Pages et connexions plus rapides sur les serveurs comptant de nombreux utilisateurs
 
-[Notes de version complètes](https://github.com/pocket-id/pocket-id/releases/tag/v3.4.0)`,
+[Notes de version complètes](https://github.com/pocket-id/pocket-id/releases/tag/v3.5.0)`,
   },
   migrations: {
     up: async ({ effects }) => {},

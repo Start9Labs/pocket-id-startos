@@ -432,7 +432,9 @@ const callbackUrlLimit = 1000
 
 // Undefined for an unchanged list over the limit: Pocket ID refuses it if the saved list has since changed.
 function callbackUrlsForWrite(urls: string[], saved?: string[] | null) {
-  if (urls.length <= callbackUrlLimit) return urls
+  // Pocket ID refuses a list with duplicates.
+  const unique = [...new Set(urls)]
+  if (unique.length <= callbackUrlLimit) return unique
   if (
     urls.length === saved?.length &&
     urls.every((url, index) => url === saved[index])
