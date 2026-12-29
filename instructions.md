@@ -2,7 +2,7 @@
 
 ## Documentation
 
-- [Pocket ID documentation](https://pocket-id.org/docs/introduction) — administering users, groups and OIDC clients, with setup examples for individual services.
+- [Pocket ID documentation](https://pocket-id.org/docs) — administering users, groups and OIDC clients, with setup examples for individual services.
 
 ## What you get on StartOS
 
