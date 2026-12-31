@@ -5,6 +5,8 @@ import { primaryUrl } from './primaryUrl'
 import { sdk } from './sdk'
 import {
   chownRecursive,
+  hostnameOf,
+  httpsDomainUrl,
   mount,
   pocketIdUid,
   smtpOverrides,
@@ -16,11 +18,21 @@ export const main = sdk.setupMain(async ({ effects }) => {
 
   // Registration bookkeeping never restarts Pocket ID.
   const store = await storeJson
-    .read(({ ENCRYPTION_KEY, STATIC_API_KEY, smtp }) => ({
-      ENCRYPTION_KEY,
-      STATIC_API_KEY,
-      smtp,
-    }))
+    .read(
+      ({
+        APP_URL,
+        PREVIOUS_APP_URL,
+        ENCRYPTION_KEY,
+        STATIC_API_KEY,
+        smtp,
+      }) => ({
+        primaryDomain: hostnameOf(APP_URL),
+        PREVIOUS_APP_URL,
+        ENCRYPTION_KEY,
+        STATIC_API_KEY,
+        smtp,
+      }),
+    )
     .const(effects)
   if (!store) throw new Error(i18n('store.json not found'))
 
@@ -30,6 +42,11 @@ export const main = sdk.setupMain(async ({ effects }) => {
       i18n(
         'Pocket ID cannot start without a primary URL. Run Set Primary URL, then start the service.',
       ),
+    )
+
+  if (hostnameOf(appUrl) !== store.primaryDomain)
+    throw new Error(
+      i18n('The primary URL changed while Pocket ID was starting.'),
     )
 
   const { smtp } = store
@@ -56,6 +73,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     })
   const env = {
     APP_URL: appUrl,
+    PREVIOUS_APP_URL: store.PREVIOUS_APP_URL,
     ENCRYPTION_KEY: store.ENCRYPTION_KEY,
     TRUST_PROXY: 'true',
     ANALYTICS_DISABLED: 'true',
@@ -79,6 +97,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
       exec: {
         fn: async (_, signal) => {
           if (signal.aborted) return null
+          const legacyPasskeyDomain = await storeJson
+            .read((s) => s.legacyPasskeyDomain)
+            .once()
           const bootstrap = sdk.Daemons.of(effects)
             .addDaemon('bootstrap', {
               subcontainer: sdk.SubContainer.of(
@@ -89,7 +110,15 @@ export const main = sdk.setupMain(async ({ effects }) => {
               ),
               exec: {
                 command: sdk.useEntrypoint(),
-                env: { ...env, HOST: loopback, PORT: String(bootstrapPort) },
+                env: {
+                  ...env,
+                  ...(legacyPasskeyDomain && {
+                    APP_URL: httpsDomainUrl(legacyPasskeyDomain),
+                    PREVIOUS_APP_URL: '',
+                  }),
+                  HOST: loopback,
+                  PORT: String(bootstrapPort),
+                },
               },
               ready: { display: null, fn: checkReady(bootstrapPort) },
               requires: [],
@@ -98,6 +127,8 @@ export const main = sdk.setupMain(async ({ effects }) => {
               subcontainer: null,
               exec: {
                 fn: async (_, signal) => {
+                  if (legacyPasskeyDomain)
+                    await storeJson.merge(effects, { legacyPasskeyDomain: '' })
                   const available = await fetch(setupUrl, { signal })
                   if (available.status === 404) return null
                   if (available.status !== 204)

@@ -11,6 +11,11 @@ export const pocketIdUid = 65532
 export const uiMultiHostId = 'main'
 export const httpInterfaceId = 'http'
 
+export const hostnameOf = (url: string) =>
+  URL.canParse(url) ? new URL(url).hostname : null
+
+export const httpsDomainUrl = (hostname: string) => `https://${hostname}`
+
 export const mount = sdk.Mounts.of().mountVolume({
   volume: sdk.volumes.main,
   subpath: null,

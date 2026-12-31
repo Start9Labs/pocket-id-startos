@@ -16,7 +16,7 @@ Pocket ID needs a domain on its Web UI interface before it can start. Its primar
 - **Public domain with Let's Encrypt** — works from anywhere and with every service that supports OIDC. Recommended.
 - **Private domain** — works only on your LAN or over a VPN such as StartTunnel. Your devices must trust your server's Root CA, and so must each connected service; check that service's instructions before relying on it.
 
-Once it is set, **Open UI** opens Pocket ID at that domain. Passkeys are bound to the domain you choose. Changing it later means every user re-registers their passkeys and every connected service is set up again with the new URL.
+Once it is set, **Open UI** opens Pocket ID at that domain. Passkeys are bound to the domain you choose, and every connected service uses it. You can [move to a new domain](#moving-to-a-new-domain) later, but everyone then needs a new passkey and every service needs the new URL.
 
 ## Getting set up
 
@@ -75,6 +75,19 @@ A service may keep them signed in until their session there ends, and Pocket ID 
 If someone you've invited loses every passkey, give them a login code from Pocket ID's admin UI.
 
 If an admin loses every passkey, run the **Create Login Link** action and choose their account. The one-time link it returns signs them in once so they can register a new passkey.
+
+## Moving to a new domain
+
+Passkeys for your old domain keep working during a move, so nobody has to be locked out.
+
+1. Add the new domain to the Web UI interface. Leave the old one there, on its standard HTTPS address, until the move is finished.
+2. Run **Set Primary URL** and choose the new domain. Visitors to the old one are sent to the new one.
+3. Sign in at the new domain. If your passkey isn't offered, choose **Passkey not showing up?** Pocket ID then asks you to create a new one. Some browsers can't use the old passkey; if so, run **Create Login Link** to sign in as an admin.
+4. In Pocket ID, open **Configuration → General** and, next to **Address**, choose **Continue the move**. This page checks that the old domain still works, shows who still needs a new passkey, and can email them a reminder.
+5. Give each connected service its new discovery URL. Its client ID and secret stay the same. A service can't sign anyone in until you do.
+6. When everyone has a new passkey, run **Finish Domain Move**. Anyone without one needs a login code from then on. You can now delete the old passkeys on Pocket ID's move page and remove the old domain.
+
+To cancel a move, run **Set Primary URL** and choose the old domain again, then point your services back to it. Passkeys made at the new domain work until you run **Finish Domain Move**.
 
 ## Sending email
 
