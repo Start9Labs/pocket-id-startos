@@ -16,7 +16,8 @@ export const main = sdk.setupMain(async ({ effects }) => {
 
   // Registration bookkeeping never restarts Pocket ID.
   const store = await storeJson
-    .read(({ ENCRYPTION_KEY, STATIC_API_KEY, smtp }) => ({
+    .read(({ PREVIOUS_APP_URL, ENCRYPTION_KEY, STATIC_API_KEY, smtp }) => ({
+      PREVIOUS_APP_URL,
       ENCRYPTION_KEY,
       STATIC_API_KEY,
       smtp,
@@ -56,6 +57,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     })
   const env = {
     APP_URL: appUrl,
+    PREVIOUS_APP_URL: store.PREVIOUS_APP_URL,
     ENCRYPTION_KEY: store.ENCRYPTION_KEY,
     TRUST_PROXY: 'true',
     ANALYTICS_DISABLED: 'true',

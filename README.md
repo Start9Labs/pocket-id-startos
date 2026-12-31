@@ -62,12 +62,13 @@ The package writes no Pocket ID configuration file. It passes its settings from 
 | Key              | Seeded                             | Rewritten by        | Delivered as                |
 | ---------------- | ---------------------------------- | ------------------- | --------------------------- |
 | `APP_URL`        | Empty at install                   | **Set Primary URL** | `APP_URL`                   |
+| `PREVIOUS_APP_URL` | Empty | **Set Primary URL**, **Finish Domain Move** | `PREVIOUS_APP_URL` |
 | `ENCRYPTION_KEY` | Random 44-character key at install | Nothing             | `ENCRYPTION_KEY`            |
 | `STATIC_API_KEY` | Random 44-character key at install, or on the first start of a version that adds it | Nothing | `STATIC_API_KEY` |
 | `smtp`           | `disabled` at install              | **Configure SMTP**  | `SMTP_*`, unless `disabled` |
 | `detachedScim`   | Empty                              | Registration and cleanup actions | Package-only recovery state |
 
-`detachedScim` keeps a removed provider's preferences until its replacement is saved. It does not store the provider token. Pocket ID reads the environment variables on every launch. A hand edit to `APP_URL` survives, but if it is not one of the interface's HTTPS domain URLs the **Set Primary URL** task is raised and the service cannot start. Never change `ENCRYPTION_KEY`: it decrypts data already in the database. `STATIC_API_KEY` is an admin credential for Pocket ID's API, accepted in the `X-API-Key` header at every address Pocket ID answers on; only **Register an App** and **Unregister an App** use it, from inside the container, and nothing shows it.
+`detachedScim` keeps a removed provider's preferences until its replacement is saved. It does not store the provider token. Pocket ID reads the environment variables on every launch. A hand edit to `APP_URL` survives, but if it is not one of the interface's HTTPS domain URLs the **Set Primary URL** task is raised and the service cannot start. A hand edit does not start a domain move, and Pocket ID refuses to start if `APP_URL` and `PREVIOUS_APP_URL` name the same domain. Never change `ENCRYPTION_KEY`: it decrypts data already in the database. `STATIC_API_KEY` is an admin credential for Pocket ID's API, accepted in the `X-API-Key` header at every address Pocket ID answers on; only **Register an App** and **Unregister an App** use it, from inside the container, and nothing shows it.
 
 `TRUST_PROXY=true` (StartOS terminates TLS in front of the service), `ANALYTICS_DISABLED=true` and `VERSION_CHECK_DISABLED=true` are also set on every launch, not stored.
 
@@ -113,9 +114,11 @@ On every start, the `chown` oneshot gives user `65532`, which Pocket ID runs as,
 
 ## Actions
 
-Five actions: one picks the primary URL, one is the package's sign-in and recovery path, one sets the mail server, and two hidden ones register and remove another service's client.
+Six actions: one picks the primary URL, one ends a move to a new domain, one is the package's sign-in and recovery path, one sets the mail server, and two hidden ones register and remove another service's client.
 
-**Set Primary URL** — run at first setup, and again only if the chosen domain has been removed from the interface. It offers only the Web UI interface's HTTPS domains, writes `APP_URL` to `store.json`, and restarts the service if it is running. Re-running it with the same URL is harmless; choosing a different URL invalidates every registered passkey and every client service's issuer configuration, so all users re-enroll and every client's discovery URL must be updated. No output.
+**Set Primary URL** — run at first setup, and again if the chosen domain has been removed from the interface or to move to a new domain. It offers only the Web UI interface's HTTPS domains, writes `APP_URL` to `store.json`, and restarts the service if it is running. Re-running it with the same URL is harmless; choosing a different domain starts a domain move and invalidates every client service's issuer configuration, so every client's discovery URL must be updated. During a move the outgoing domain is stored as `PREVIOUS_APP_URL`: Pocket ID accepts its passkeys at the new address, prompts each user who signs in with one to create a replacement, and redirects every other request for the old domain to the new one. Browsers fetch `https://<old domain>/.well-known/webauthn` to allow this, so the old domain must stay on the interface on port 443. Going back to the old domain swaps the two. A third domain is refused until the move is finished, because Pocket ID accepts one previous domain. No output.
+
+**Finish Domain Move** — run once every user has a new passkey and every client uses the new URL; Pocket ID's admin UI tracks both. Disabled unless a move is in progress. It clears `PREVIOUS_APP_URL` and restarts the service if it is running. Old passkeys then stop working, and users without a new one need a login code. They stay in the database until an admin deletes them in Pocket ID. No output.
 
 **Create Login Link** — run once after the first start to sign in as `admin`, and again whenever an admin has lost every passkey. Its form reads Pocket ID's enabled admins (`username (email)`) from `pocket-id.db` when it opens and preselects a sole admin. On submit it checks that the same account is still an enabled admin and uses a username or email that matches no other account. Other users get a login code from an admin in Pocket ID's admin UI. The action runs upstream's `pocket-id one-time-access-token` in a temporary subcontainer against the live database, and returns the `<APP_URL>/lc/<token>` link, masked, with a QR code. The link signs that admin in once and expires after an hour. Creating a new link does not revoke earlier ones; signing the admin out everywhere does. It never creates an account. Available only while the service is running.
 
@@ -175,7 +178,7 @@ The `main` volume is copied wholesale, so a backup contains both SQLite database
 1. **SQLite only.** Upstream also supports PostgreSQL; this package runs the embedded SQLite database.
 2. **No GeoIP.** `MAXMIND_LICENSE_KEY` is not exposed, so audit-log location lookups are off.
 3. **The primary URL must be an HTTPS domain.** `.local`, IP and Tor addresses cannot be chosen.
-4. **The primary URL is effectively permanent.** Passkeys and client issuer configuration are bound to it.
+4. **One domain move at a time.** Changing the primary URL to a third domain is refused until the current move is finished.
 5. **No `/setup` wizard.** The package creates the first admin (`admin`, with a placeholder email) on first start; sign in with **Create Login Link**.
 6. **Anonymous analytics are off.** `ANALYTICS_DISABLED=true` stops the instance heartbeat upstream sends by default.
 7. **No in-app update notice.** `VERSION_CHECK_DISABLED=true` stops Pocket ID from asking GitHub for its latest release; updates come through StartOS.
@@ -199,6 +202,7 @@ file_models:
   - store.json
 startos_managed_env_vars:
   - APP_URL
+  - PREVIOUS_APP_URL
   - ENCRYPTION_KEY
   - STATIC_API_KEY
   - TRUST_PROXY
@@ -210,6 +214,7 @@ interfaces:
   http: { type: ui, port: 1411 }
 actions:
   - set-primary-url
+  - finish-domain-move
   - create-login-link
   - manage-smtp
   - register-app (hidden)

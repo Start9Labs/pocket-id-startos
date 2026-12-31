@@ -17,7 +17,7 @@ export const init = sdk.setupInit(
   dependencies,
   primaryUrl.setupTask('critical', {
     reason: i18n(
-      'Choose the permanent primary URL for your Pocket ID instance. It must be a public or private domain, so add one to the Web UI interface first. Passkeys are scoped to this URL and the URL becomes the OIDC issuer — this cannot be changed later without invalidating registered passkeys.',
+      'Choose the primary URL for your Pocket ID instance. It must be a public or private domain, so add one to the Web UI interface first. Passkeys are bound to this domain, and every connected service uses the URL as its OIDC issuer.',
     ),
   }),
 )
