@@ -1,10 +1,12 @@
 import { storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 import { sdk } from './sdk'
-import { httpInterfaceId, uiMultiHostId } from './utils'
-
-const hostnameOf = (url: string) =>
-  URL.canParse(url) ? new URL(url).hostname : null
+import {
+  hostnameOf,
+  httpInterfaceId,
+  httpsDomainUrl,
+  uiMultiHostId,
+} from './utils'
 
 /**
  * The PREVIOUS_APP_URL to store with a new primary URL.
@@ -22,12 +24,12 @@ function previousUrlFor(
   if (previous && previous !== next)
     throw new Error(
       i18n(
-        'Pocket ID is still moving from ${domain}. Run Finish Domain Move, or go back to ${domain}, before choosing another domain.',
+        'Pocket ID is still moving from ${domain}. Go back to ${domain}, or run Finish Domain Move to choose another domain.',
         { domain: previous },
       ),
     )
   // Pocket ID refuses to start if this URL has a port.
-  return `https://${outgoing}`
+  return httpsDomainUrl(outgoing)
 }
 
 export const primaryUrl = sdk.setupPrimaryUrl({

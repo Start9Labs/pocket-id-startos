@@ -85,7 +85,8 @@ export default {
     81: 'Deja de aceptar passkeys del dominio anterior. Ejecute esta acción cuando todos tengan una passkey nueva y todos los servicios conectados usen la nueva URL.',
     82: 'Quien no haya creado una passkey nueva necesitará un código de acceso para iniciar sesión.',
     83: 'Pocket ID no se está trasladando a un dominio nuevo.',
-    84: 'Pocket ID todavía se está trasladando desde ${domain}. Ejecute Finalizar traslado de dominio, o vuelva a ${domain}, antes de elegir otro dominio.',
+    84: 'Pocket ID todavía se está trasladando desde ${domain}. Vuelva a ${domain} o ejecute Finalizar traslado de dominio para elegir otro dominio.',
+    85: 'La URL principal cambió mientras Pocket ID se iniciaba.',
   },
   de_DE: {
     0: 'Starte Pocket ID!',
@@ -171,7 +172,8 @@ export default {
     81: 'Passkeys der bisherigen Domain nicht mehr akzeptieren. Führen Sie dies aus, sobald alle einen neuen Passkey haben und alle verbundenen Dienste die neue URL verwenden.',
     82: 'Wer keinen neuen Passkey erstellt hat, benötigt zum Anmelden einen Anmeldecode.',
     83: 'Pocket ID zieht gerade nicht auf eine neue Domain um.',
-    84: 'Pocket ID zieht noch von ${domain} um. Führen Sie „Domain-Umzug abschließen“ aus oder kehren Sie zu ${domain} zurück, bevor Sie eine andere Domain wählen.',
+    84: 'Pocket ID zieht noch von ${domain} um. Kehren Sie zu ${domain} zurück oder führen Sie „Domain-Umzug abschließen“ aus, um eine andere Domain zu wählen.',
+    85: 'Die primäre URL hat sich geändert, während Pocket ID gestartet wurde.',
   },
   pl_PL: {
     0: 'Uruchamianie Pocket ID!',
@@ -257,7 +259,8 @@ export default {
     81: 'Przestań akceptować klucze dostępu z poprzedniej domeny. Uruchom, gdy wszyscy mają nowy klucz dostępu, a wszystkie połączone usługi używają nowego adresu URL.',
     82: 'Osoby, które nie utworzyły nowego klucza dostępu, będą potrzebować kodu logowania, aby się zalogować.',
     83: 'Pocket ID nie jest w trakcie przenoszenia do nowej domeny.',
-    84: 'Pocket ID jest nadal przenoszony z ${domain}. Uruchom „Zakończ przenoszenie domeny” albo wróć do ${domain}, zanim wybierzesz inną domenę.',
+    84: 'Pocket ID jest nadal przenoszony z ${domain}. Wróć do ${domain} albo uruchom „Zakończ przenoszenie domeny”, aby wybrać inną domenę.',
+    85: 'Główny URL zmienił się podczas uruchamiania Pocket ID.',
   },
   fr_FR: {
     0: 'Démarrage de Pocket ID !',
@@ -343,6 +346,7 @@ export default {
     81: 'Ne plus accepter les passkeys du domaine précédent. Exécutez cette action une fois que tout le monde a une nouvelle passkey et que tous les services connectés utilisent la nouvelle URL.',
     82: "Toute personne qui n'a pas créé de nouvelle passkey aura besoin d'un code de connexion pour se connecter.",
     83: "Aucun changement de domaine n'est en cours.",
-    84: 'Pocket ID est encore en cours de changement depuis ${domain}. Exécutez « Terminer le changement de domaine » ou revenez à ${domain} avant de choisir un autre domaine.',
+    84: 'Pocket ID est encore en cours de changement depuis ${domain}. Revenez à ${domain} ou exécutez « Terminer le changement de domaine » pour choisir un autre domaine.',
+    85: "L'URL principale a changé pendant le démarrage de Pocket ID.",
   },
 } satisfies Record<string, LangDict>

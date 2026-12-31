@@ -1,4 +1,6 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
+import { storeJson } from '../fileModels/store.json'
+import { hostnameOf } from '../utils'
 
 export const current = VersionInfo.of({
   version: '3.6.0:0',
@@ -70,7 +72,17 @@ export const current = VersionInfo.of({
 [Notes de version complètes](https://github.com/pocket-id/pocket-id/releases/tag/v3.6.0)`,
   },
   migrations: {
-    up: async ({ effects }) => {},
+    up: async ({ effects }) => {
+      await storeJson.update(
+        effects,
+        (store) =>
+          store && {
+            ...store,
+            legacyPasskeyDomain:
+              store.legacyPasskeyDomain || hostnameOf(store.APP_URL) || '',
+          },
+      )
+    },
     down: IMPOSSIBLE,
   },
 })

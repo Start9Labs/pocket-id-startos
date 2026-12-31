@@ -84,7 +84,8 @@ const dict = {
   'Stop accepting passkeys from the previous domain. Run this once everyone has a new passkey and every connected service uses the new URL.': 81,
   'Anyone who has not created a new passkey will need a login code to sign in.': 82,
   'Pocket ID is not moving to a new domain.': 83,
-  'Pocket ID is still moving from ${domain}. Run Finish Domain Move, or go back to ${domain}, before choosing another domain.': 84,
+  'Pocket ID is still moving from ${domain}. Go back to ${domain}, or run Finish Domain Move to choose another domain.': 84,
+  'The primary URL changed while Pocket ID was starting.': 85,
 } as const
 
 /**
